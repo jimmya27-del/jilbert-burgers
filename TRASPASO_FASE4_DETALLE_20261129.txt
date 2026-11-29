@@ -1,0 +1,163 @@
+TRASPASO DETALLADO — Jilbert Burgers · FASE 4
+
+Fecha: 2026-11-29
+Estado: Fase 3 CERRADA. Commit 6ff5b2f en main, pusheado (AB 0 0). Fase 4 NO iniciada.
+Ruta: C:\jilbert_burgers. Repo: https://github.com/jimmya27-del/jilbert-burgers.git (main).
+Entorno: Windows, PowerShell, ZoeRun. Usuario no programador, espanol. Respuestas cortas, un bloque PowerShell por mensaje. Luz verde permanente. Cero emojis en UI nueva.
+
+REGLA NUEVA (desde Fase 3): cada fase commitea su propio traspaso al cerrar y deja el del siguiente en el archivo .txt (no en portapapeles, ZoeRun lo pisa).
+
+===============================================================
+1. ESTADO REAL AL CIERRE FASE 3 (verificado)
+===============================================================
+
+- git log: 6ff5b2f cierre F3, 4570d14 publicar, 2f245f9 publicar, a1a837a publicar, b25b544 fase2.
+- AB main...origin/main: 0 0.
+- git status: solo ?? antiguos (traspasos viejos, DIAGNOSTICO_ADMIN.md, 2 imagenes, 1 video). Sin M.
+
+Archivos creados/modificados en Fase 3:
+- serve.js (NUEVO, trackeado en 6ff5b2f): Node v24.19.0, http 127.0.0.1:8787.
+    GET  /admin    -> sirve admin.html (text/html; utf-8).
+    POST /publicar -> execFile(cmd.exe, ["/c","publicar-tasa.bat < nul"], timeout 120000, windowsHide:true).
+    Flag running -> 409 {ok:false,error:"ya_en_curso"} si concurrencia.
+    CORS: Allow-Origin *, Methods GET/POST/OPTIONS, Headers Content-Type.
+- admin.html (modificado, en 4570d14): publicarMenu() aditivo en L368.
+    try fetch POST http://127.0.0.1:8787/publicar con body "{}".
+    Si resp.ok y j.ok -> msg ok "Publicado en GitHub por servidor local (exit 0)" + setEstado publicado.
+    Si resp.ok y !j.ok -> msg warn "Servidor respondio pero .bat fallo. Revisa salida."
+    catch (file:/// o server ausente) -> usadoServidor=false -> FALLBACK INTACTO await guardarMenu() + mensaje manual.
+- assets/menu.json: SIN CAMBIOS funcionales desde b25b544 (tasa_bcv "926.36", STRING).
+- assets/script.js: SIN CAMBIOS desde b25b544. L797 fetch("assets/menu.json") + window.MENU fallback.
+
+Backups vigentes (raiz, no trackeados):
+- admin.html.bak-fase3-T4-20261129_132733   (pre-parche publicarMenu)
+- serve.js.bak-fase3-T4-20261129_132943      (version 1 sin < nul)
+- publicar-tasa.bat.bak-fase3-T2-20261129_132604
+- assets/menu.json.bak-fase3-T2-20261129_132636
+
+===============================================================
+2. DEUDAS Y NOTAS CRITICAS PARA FASE 4
+===============================================================
+
+- serve.js solo sirve /admin y POST /publicar. NO sirve assets/, index.html, categoria.html.
+  Si se abre http://127.0.0.1:8787/admin y se navega al sitio, /index.html da 404. F4-T2 lo resuelve.
+- POST /publicar devuelve stdout COMPLETO del .bat. Si se muestra en UI, ESCAPAR HTML (XSS).
+- .bat termina en pause. SIEMPRE invocar con cmd /c "<bat> < nul" + timeout. Sin < nul, execFile bloquea.
+- .bat solo agrega menu.json y admin.html. serve.js NO se auto-commitea. Commit manual si F4 lo toca.
+- tasa_bcv es STRING ("926.36"). Anclas deben aceptar string o numero.
+- heredoc @"..."@ falla en ZoeRun. Usar List[string] + join "`r`n".
+- Anclas multilinea fallan por CRLF mixto en admin.html. Usar ancla CORTA + IndexOf + Substring/Replace.
+- git push escribe a stderr en PS -> NativeCommandError visible pero NO es fallo. Verificar por AB 0 0.
+- file:/// depende de CORS del navegador para fetch menu.json. Fallback picker sigue. Probar Chrome/Edge.
+- ZoeRun pisa el portapapeles con el bloque que ejecuta. NO confiar en Set-Clipboard dentro del bloque para persistir datos.
+  Para entregar el traspaso: dejarlo en archivo .txt; el usuario lo abre y copia manualmente.
+- No tocar: pagos, mixto, cliente, mesas, upsell, ticket, tasa, inventario, carrito, WhatsApp.
+- subtotal y cart.total estan en assets/script.js (NO en admin.html). No se tocan.
+- Doble clase prod tarjeta-producto obligatoria (t.closest(".prod")).
+
+===============================================================
+3. OBJETIVO FASE 4 (orden fijo, sin preguntas de bloqueo)
+===============================================================
+
+F4-T1: Verificacion estado real (solo lectura).
+  - git log -3 --oneline, git status --porcelain, git rev-list --left-right --count main...origin/main.
+  - Confirmar 6ff5b2f (o el de cierre F3) en main y AB 0 0. Reportar.
+  - Confirmar serve.js trackeado y admin.html con endpoint en publicarMenu().
+
+F4-T2: Servir estaticos desde serve.js (ADITIVO).
+  - Handler GET para paths no /admin ni /publicar:
+      * /           -> index.html
+      * /categoria  -> categoria.html
+      * /assets/*   -> archivos bajo C:\jilbert_burgers\assets\
+  - Content-Type por extension: .html text/html; .css text/css; .js application/javascript;
+    .json application/json; .jpeg/.jpg image/jpeg; .png image/png; .mp4 video/mp4; .svg image/svg+xml.
+  - SEGURIDAD: path.normalize + verificar que el path resuelto empieza con ROOT. Bloquear "..".
+  - No cachear (no-store) para ver cambios inmediatos.
+  - ADITIVO: GET /admin y POST /publicar siguen igual. file:/// sigue funcionando.
+  - Backup: serve.js.bak-fase4-T2-<timestamp>. Verificar anclas con Contains antes de escribir.
+  - Prueba: node serve.js -> GET /, GET /categoria, GET /assets/menu.json, GET /assets/style.css.
+
+F4-T3: Mostrar stdout/exit del .bat en admin.html (ADITIVO, cero emojis).
+  - En publicarMenu(), tras j = await resp.json():
+      * Mostrar en <pre id="pub-log"> el j.stdout escapado (< > & " ').
+      * Mostrar j.exit y j.ok.
+  - Si el panel no existe, crearlo una vez (aditivo).
+  - Backup: admin.html.bak-fase4-T3-<timestamp>. Ancla corta + IndexOf.
+  - No romper fallback usadoServidor=false.
+  - Escapado HTML obligatorio (stdout contiene rutas y comillas).
+
+F4-T4: Chequeo sitio publico con nuevo menu.json (solo lectura).
+  - Verificar assets/script.js L797 fetch("assets/menu.json") + window.MENU intactos.
+  - Verificar menu.json tasa_bcv "926.36".
+  - Reportar si hay que abrir index.html por http (F4-T2) o file:/// (fallback).
+
+F4-T5: (opcional) Arranque comodo de serve.js.
+  - Crear iniciar-admin.bat (NUEVO) que haga:
+      * cd /d C:\jilbert_burgers
+      * start "" node serve.js
+      * timeout /t 2 >nul
+      * start "" http://127.0.0.1:8787/admin
+  - Documentar en TRASPASO_FASE5. NO tocar script.js salvo bug.
+
+===============================================================
+4. CRITERIO DE CIERRE FASE 4 (NO declarar cerrada sin esto)
+===============================================================
+
+- Sitio publico OK desde http://127.0.0.1:8787/ (index + categoria + assets con Content-Type correcto).
+- Boton unico en admin publica via endpoint; fallback file:/// sigue operativo.
+- stdout/exit del .bat visible en admin (F4-T3) escapado, sin romper UI.
+- assets/script.js verificado (sin cambios funcionales) con menu.json tasa "926.36".
+- Commit unico + push verificado (AB 0 0, status limpio de M).
+- Traspaso Fase 5 redactado y COMMITEADO en esta misma fase (regla nueva).
+- Fase 5 NO iniciada.
+
+===============================================================
+5. REGLAS HEREDADAS (OBLIGATORIAS)
+===============================================================
+
+- Luz verde permanente. Sin preguntas de bloqueo tipo "A, B o C?" o "confirmas?".
+- Si una ancla no coincide -> ABORTAR sin escribir, reportar y proponer fix en el mismo mensaje.
+- Aditivo siempre. No romper pagos, mixto, cliente, mesas, upsell, ticket, tasa, inventario, carrito, WhatsApp.
+- subtotal y cart.total (script.js) NO se tocan.
+- Backup antes de cada archivo modificado: <archivo>.bak-fase4-<Tn>-<timestamp>.
+- Verificar anclas con Contains()/IndexOf() antes de escribir. Si no coincide -> ABORTAR sin escribir.
+- Escritura: [System.IO.File]::WriteAllText + [System.Text.UTF8Encoding]::new($false).
+  Verificar con ReadAllBytes + UTF8 estricto. EndsWith("`r`n") -> True.
+- ZoeRun: sin else, sin scriptblock, sin exit/return/throw. List[string] + join "`r`n".
+  Terminar SIEMPRE en Set-Clipboard + Write-Output "COPIADO_AL_PORTAPAPELES: N lineas".
+- Respuestas cortas. Un bloque PowerShell por mensaje.
+- Cero emojis en UI nueva. Simbolos de media (flechas, aspa) se quedan.
+- Doble clase prod tarjeta-producto obligatoria.
+- .bat/.cmd: normalizar CRLF (-split "\r\n|\n|\r" -join "\r\n") + CRLF final garantizado.
+- .bat con pause: invocar con cmd /c "<bat> < nul" + timeout.
+- heredoc @"..."@ falla en ZoeRun. Usar List[string] + join.
+- git push a stderr en PS NO es error; verificar por AB 0 0.
+- Numero de linea del traspaso puede estar desfasado; localizar con Contains("function ...").
+- Estado del traspaso puede estar desfasado; verificar git log, status, diff y backups antes de asumir.
+- ZoeRun pisa el portapapeles con el bloque ejecutado. Para entregar traspaso, dejarlo en archivo .txt.
+
+===============================================================
+6. APRENDIZAJES FASE 3
+===============================================================
+
+- tasa_bcv es STRING, no numero. Regex debe aceptar string o numero.
+- heredoc @"..."@ produce archivos de 1 byte en ZoeRun. Usar List[string] + join.
+- execFile sobre .bat con pause bloquea hasta timeout. Usar cmd /c "... < nul" + timeout.
+- Ancla multilinea admin.html falla por CRLF mixto. Usar ancla corta + IndexOf + Replace sobre Substring.
+- git push imprime "To https://..." en stderr -> PS lo muestra como NativeCommandError. Es OK.
+- serve.js debe servir estaticos en F4 para que /admin y sitio convivan en http.
+- POST /publicar devuelve stdout completo. Escapar HTML si se muestra.
+- ZoeRun pisa el portapapeles con el bloque. No confiar en Set-Clipboard para entregar datos.
+
+===============================================================
+7. PUNTO DE REANUDACION EXACTO
+===============================================================
+
+- Inicio Fase 4: ejecutar F4-T1 (solo lectura). Sin preguntas.
+- Con salida, ejecutar F4-T2 (servir estaticos) con backup + guardas.
+- Seguir F4-T3 -> F4-T4 -> F4-T5 en orden. Sin preguntas de bloqueo.
+- Al cerrar: commit unico + push + verificar AB 0 0. Redactar traspaso Fase 5 Y COMMITEARLO. NO iniciar Fase 5.
+
+Regla del usuario: "Cualquier cosa que agregues no debe danar lo que ya funciona."
+Todo aditivo. Backup antes de cada archivo. Verificar anclas exactas antes de escribir.
+Si un ancla no coincide, ABORTAR sin escribir.
