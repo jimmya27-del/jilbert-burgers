@@ -60,7 +60,7 @@
                         },
                         {
                             "tipo": "foto",
-                            "src": "assets/img/1795883752632-WhatsApp_Image_2026-10-11_at_9.18.03_PM19.jpeg"
+                            "src": "assets/img/1795884906175-WhatsApp_Image_2026-11-28_at_12.50.06_PMuj.jpeg"
                         }
                     ]
                 },
@@ -92,6 +92,10 @@
                         {
                             "tipo": "foto",
                             "src": "assets/img/prod-bebidas-h12.jpg"
+                        },
+                        {
+                            "tipo": "foto",
+                            "src": "assets/img/1795884936656-WhatsApp_Image_2026-11-28_at_12.49.57_PMyh.jpeg"
                         }
                     ]
                 },
@@ -215,6 +219,10 @@
                         {
                             "tipo": "foto",
                             "src": "assets/img/prod-hamburguesas-carne-h8.jpg"
+                        },
+                        {
+                            "tipo": "video",
+                            "src": "assets/video/1795884962707-WhatsApp_Video_2026-11-28_at_12.49.57_PMfhj.mp4"
                         }
                     ]
                 },

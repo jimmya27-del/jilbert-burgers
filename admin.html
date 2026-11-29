@@ -69,6 +69,7 @@
     <button id="btnCargar">Cargar menu.json</button>
     <button id="btnGuardar" class="primario" disabled>Guardar en menu.json</button>
     <button id="btnDescargar" disabled>Descargar menu.json</button>
+    <button id="btn-publicar" class="ok">Publicar menu.json</button>
   </div>
 </header>
 <div id="estado">
@@ -282,6 +283,19 @@
   function marcarCambios(){ $('btnGuardar').disabled = false; $('btnDescargar').disabled = false; setEstado('cambios sin guardar', 'warn'); }
 
   async function cargarMenu(){
+    try {
+      var r = await fetch('assets/menu.json', { cache: 'no-store' });
+      if (r && r.ok) {
+        var j = await r.json();
+        if (j && j.categorias) {
+          menuData = j;
+          msg('ok','menu.json cargado (fetch).');
+          setEstado('cargado', 'ok'); render();
+          btnGuardar.disabled = false; btnDescargar.disabled = false;
+          return;
+        }
+      }
+    } catch (e) { /* file:/// CORS -> cae al picker */ }
     if (!yoSoportoFS) { msg('err','Este navegador no soporta File System Access API. Usa Chrome o Edge de escritorio.'); return; }
     try {
       var handles = await window.showOpenFilePicker({ types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }], multiple: false });
@@ -313,6 +327,10 @@
       if (menuFileHandle) {
         var w = await menuFileHandle.createWritable(); await w.write(txt); await w.close();
         msg('ok','menu.json guardado correctamente.'); setEstado('guardado', 'ok');
+      } else if (dirHandle) {
+        var fhM = await dirHandle.getFileHandle('menu.json', { create: true });
+        var wM = await fhM.createWritable(); await wM.write(txt); await wM.close();
+        msg('ok','menu.json guardado en assets/ (carpeta autorizada).'); setEstado('guardado', 'ok');
       } else if (yoSoportoFS) {
         var fh = await window.showSaveFilePicker({ suggestedName: 'menu.json', types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }] });
         var w2 = await fh.createWritable(); await w2.write(txt); await w2.close();
@@ -377,6 +395,13 @@
   $('btnCargar').onclick = cargarMenu;
   $('btnGuardar').onclick = guardarMenu;
   $('btnDescargar').onclick = descargarMenu;
+  async function publicarMenu(){
+    if (!menuData) { msg('err','No hay menu.json cargado.'); return; }
+    await guardarMenu();
+    msg('ok','menu.json escrito en assets/. Ejecuta publicar-tasa.bat para subir a GitHub.');
+    setEstado('publicado', 'ok');
+  }
+  $('btn-publicar').onclick = publicarMenu;
 
   if (!yoSoportoFS) msg('warn','Tu navegador no soporta File System Access API (usa Chrome/Edge desktop). Podrás descargar menu.json pero no abrirlo/guardarlo directamente.');
   window.__jbMedia = { get: function(){ return menuData; }, set: function(v){ menuData = v; } };
