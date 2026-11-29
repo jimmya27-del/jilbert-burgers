@@ -397,10 +397,28 @@
   $('btnDescargar').onclick = descargarMenu;
   async function publicarMenu(){
     if (!menuData) { msg('err','No hay menu.json cargado.'); return; }
-    await guardarMenu();
-    msg('ok','menu.json escrito en assets/. Ejecuta publicar-tasa.bat para subir a GitHub.');
-    setEstado('publicado', 'ok');
+    var usadoServidor = false;
+    try {
+      var resp = await fetch('http://127.0.0.1:8787/publicar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+      if (resp && resp.ok) {
+        var j = await resp.json();
+        if (j && j.ok) {
+          usadoServidor = true;
+          msg('ok','Publicado en GitHub por servidor local (exit 0).');
+          setEstado('publicado', 'ok');
+        } else {
+          usadoServidor = true;
+          msg('warn','Servidor respondio pero .bat fallo. Revisa salida.');
+        }
+      }
+    } catch (e) { usadoServidor = false; }
+    if (!usadoServidor) {
+      await guardarMenu();
+      msg('ok','menu.json escrito en assets/. Ejecuta publicar-tasa.bat o arranca serve.js para publicar desde aqui.');
+      setEstado('publicado', 'ok');
+    }
   }
+  
   $('btn-publicar').onclick = publicarMenu;
 
   if (!yoSoportoFS) msg('warn','Tu navegador no soporta File System Access API (usa Chrome/Edge desktop). Podrás descargar menu.json pero no abrirlo/guardarlo directamente.');
