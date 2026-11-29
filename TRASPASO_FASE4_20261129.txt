@@ -1,0 +1,61 @@
+TRASPASO — Jilbert Burgers · FASE 4 (NO iniciada)
+
+Fecha: 2026-11-29
+Estado: Fase 3 CERRADA. Commit de cierre en main, pusheado (ver salida). T1..T5 aplicados y verificados.
+Ruta: C:\jilbert_burgers. Repo: https://github.com/jimmya27-del/jilbert-burgers.git (rama main).
+Usuario: no programador, Windows, ZoeRun, espanol. Respuestas cortas, un bloque PowerShell por mensaje. Luz verde permanente. Cero emojis en UI nueva.
+
+1. Estado al cierre Fase 3
+
+- publicar-tasa.bat PROBADO REAL: modifica tasa -> .bat -> commit -> push -> AB 0 0. Tasa restaurada a "926.36".
+- Temporales assets borrados: menu.HEAD.tmp.json, menu.js.prefix-*, menu.json.prefix-*. t2_bat_out/err borrados.
+- serve.js (Node v24.19.0, PORT 8787, 127.0.0.1): GET /admin sirve admin.html; POST /publicar ejecuta publicar-tasa.bat con stdin cerrado (< nul) y timeout 120000. Flag running evita concurrencia (409).
+- admin.html publicarMenu() aditivo: intenta fetch POST http://127.0.0.1:8787/publicar; si ok:true -> "Publicado en GitHub por servidor local (exit 0)"; si falla (file:/// o server ausente) -> fallback intacto await guardarMenu() + mensaje manual. Backup: admin.html.bak-fase3-T4-20261129_132733.
+- assets/script.js SIN CAMBIOS desde b25b544. L797 fetch("assets/menu.json") + window.MENU fallback intactos. menu.json tasa "926.36".
+- assets/menu.json tasa_bcv es STRING entre comillas: "926.36". Regex de ancla debe aceptar string o numero.
+
+2. Deudas / notas para Fase 4
+
+- serve.js queda ?? en git hasta el commit de cierre; el .bat solo agrega menu.json+admin.html. Si se anade serve.js al .bat, revisar guardas de :sincambios.
+- POST /publicar devuelve stdout completo del .bat. Si en Fase 4 se muestra en UI, escapar HTML para evitar XSS en admin.html.
+- file:/// sigue siendo fallback valido; probar en Chrome/Edge antes de asumir.
+- .bat termina en pause; siempre invocarlo con cmd /c "... < nul" para no bloquear el server.
+- Backup .bat: publicar-tasa.bat.bak-fase3-T2-20261129_132604. Backups menu: assets/menu.json.bak-fase3-T2-20261129_132636.
+- Backups admin.html Fase 3: admin.html.bak-fase3-T4-20261129_132733. Sirven como rollback aditivo.
+
+3. Objetivo Fase 4 (propuesta, orden fijo, sin preguntas de bloqueo)
+
+- F4-T1: verificacion estado real (git log -3, status, AB). Confirmar commit de cierre F3 en main.
+- F4-T2: servir estaticos desde serve.js (assets/, index.html, categoria.html) para que /admin y el sitio publico convivan en http://127.0.0.1:8787. Aditivo: file:/// sigue funcionando.
+- F4-T3: mostrar stdout/exit del .bat en un panel en admin.html (escapado HTML). Cero emojis. Backup antes.
+- F4-T4: chequear site publico con nuevo menu.json (fetch file:/// y http). Reportar.
+- F4-T5: (opcional) iniciar serve.js automaticamente via .bat o atajo .lnk. Documentar. Sin tocar script.js salvo bug.
+
+4. Criterio de cierre Fase 4
+
+- Sitio publico OK desde http://127.0.0.1:8787/ (index + categoria + assets).
+- Boton unico en admin sigue publicando via endpoint; fallback file:/// intacto.
+- Commit unico + push verificado (AB 0 0, status limpio de M).
+- Traspaso Fase 5 redactado. Fase 5 NO iniciada.
+
+5. Reglas heredadas (obligatorias)
+
+- Luz verde permanente. Sin preguntas de bloqueo. Si ancla no coincide -> ABORTAR sin escribir, reportar y proponer fix en el mismo mensaje.
+- Aditivo. No romper pagos, mixto, cliente, mesas, upsell, ticket, tasa, inventario, carrito, WhatsApp. subtotal y cart.total en script.js NO se tocan.
+- Backup antes de cada archivo modificado (<archivo>.bak-fase4-<Tn>-<timestamp>).
+- Verificar anclas con Contains() o IndexOf() antes de escribir. Escritura: [System.IO.File]::WriteAllText + UTF8Encoding($false). Verificar bytes + endsCRLF.
+- ZoeRun: sin else, sin scriptblock, sin exit/return/throw. List[string] + join CRLF + Set-Clipboard + Write-Output "COPIADO_AL_PORTAPAPELES: N lineas".
+- Cero emojis en UI nueva. Los simbolos de media (flechas y aspa) se quedan.
+- .bat/.cmd: normalizar CRLF (-split "\r\n|\n|\r" -join "\r\n") y garantizar CRLF final.
+- .bat con pause: invocar desde Node con cmd /c "<bat> < nul" y timeout.
+- Heredoc @"..."@ falla en ZoeRun. Usar List[string] + join.
+- Los numeros de linea del traspaso pueden estar desfasados; localizar funciones con Contains("function ...").
+
+6. Punto de reanudacion exacto
+
+- Inicio Fase 4: ejecutar F4-T1 (solo lectura). Sin preguntas.
+- Con salida, ejecutar F4-T2 (servir estaticos) con backup + guardas.
+- Seguir F4-T3 -> F4-T4 -> F4-T5 en orden.
+- Al cerrar: commit unico + push + verificar AB 0 0. Redactar traspaso Fase 5. NO iniciar Fase 5.
+
+Regla del usuario: "Cualquier cosa que agregues no debe danar lo que ya funciona." Todo aditivo. Backup antes de cada archivo. Verificar anclas exactas antes de escribir. Si un ancla no coincide, ABORTAR sin escribir.
