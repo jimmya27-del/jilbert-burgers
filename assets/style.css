@@ -1680,3 +1680,37 @@ body.modo-reels { overscroll-behavior-y: none; }
   contain: strict;
   will-change: scroll-position;
 }
+
+
+/* ============================================================
+   SNAPFIX (20261130) - unificar alto portadas/productos, alinear
+   snap-start al contenido (no al margen), y suavizar snap-stop en
+   portadas. Elimina la 'duda' al pasar de portada a producto y entre
+   productos. Aditivo. Override aislado.
+   ============================================================ */
+/* A. Portadas con el MISMO alto y margen que productos (snap uniforme) */
+#lista-productos.reels .reel.portada-logo,
+#lista-productos.reels .reel.portada-hero {
+  height: calc(100vh - 24px);
+  height: calc(100svh - 24px);
+  margin: 12px 0 !important;
+  border-radius: 18px;
+  overflow: hidden;
+}
+/* B. scroll-padding 0 explicito en contenedor y scroll-margin en reel */
+#lista-productos.reels {
+  scroll-padding-top: 0;
+  scroll-padding-bottom: 0;
+}
+#lista-productos.reels .reel {
+  scroll-margin-top: 0;
+  scroll-margin-bottom: 0;
+}
+/* C. snap-stop: always solo en productos; normal en portadas */
+#lista-productos.reels .reel.portada-logo,
+#lista-productos.reels .reel.portada-hero {
+  scroll-snap-stop: normal;
+}
+#lista-productos.reels .reel:not(.portada-logo):not(.portada-hero) {
+  scroll-snap-stop: always;
+}
