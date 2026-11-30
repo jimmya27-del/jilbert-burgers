@@ -416,7 +416,7 @@ function __jbPubLog(j){
   }
   pre.innerHTML = __jbEsc(t);
 }
-function publicarMenu(){
+async function publicarMenu(){
     if (!menuData) { msg('err','No hay menu.json cargado.'); return; }
     var usadoServidor = false;
     try {
