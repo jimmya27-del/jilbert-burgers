@@ -1,0 +1,77 @@
+TRASPASO DETALLADO - Jilbert Burgers - FASE 6
+
+Fecha: 2026-11-30
+Estado: Fase 5 CERRADA. Fase 6 NO iniciada.
+Ruta: C:\jilbert_burgers. Repo: https://github.com/jimmya27-del/jilbert-burgers.git (main).
+Entorno: Windows, PowerShell, ZoeRun. Usuario no programador, espanol. Respuestas cortas, un bloque PowerShell por mensaje. Luz verde permanente. Cero emojis en UI nueva.
+
+===============================================================
+1. ESTADO REAL AL CIERRE FASE 5 (verificado)
+===============================================================
+
+- F5-T1: estado confirmado. HEAD previo 511aea7 (fase4 cierre). AB 0 0.
+- F5-T2: deuda menu.json resuelta. Commit 86a4cff trackea assets/menu.json (bloque video) + 2 imagenes + 2 videos referenciados en assets/img y assets/video. Media restante untracked (basura heredada) NO commiteada.
+- F5-T3: serve.js endurecido con whitelist explicita de rutas y MIME. Backup serve.js.bak-fase5-T3b-20261130_135230. Verificado: 17/17 rutas correctas (publicas 200, privadas/backups/traversal 404).
+- F5-T3c (bug real): admin.html tenia function publicarMenu() con await dentro -> SyntaxError -> script entero no compilaba -> ningun boton respondia. Fix: async function publicarMenu(). Backup admin.html.bak-fase5-T3c-20261130_141122. Verificado: async=1, sin async=0.
+- F5-T4: prueba navegador real OK. Cargar menu.json responde, Publicar muestra pub-log. Sitio / y /categoria OK, tasa 926.36.
+
+Archivos modificados en Fase 5:
+- assets/menu.json (trackeado, solo bloque video que ya estaba; no se toco contenido)
+- assets/img/1795884906175-*.jpeg, assets/img/1795884936656-*.jpeg (trackeados)
+- assets/video/1795884962707-*.mp4, assets/video/1795979793515-*.mp4 (trackeados)
+- serve.js (F5-T3: whitelist estaticos. Backup T3b)
+- admin.html (F5-T3c: async publicarMenu. Backup T3c)
+- TRASPASO_FASE6.txt (nuevo, este commit)
+
+===============================================================
+2. DEUDAS Y NOTAS CRITICAS PARA FASE 6
+
+===============================================================
+
+- serve.js no se auto-commitea. Cambios a serve.js requieren commit manual.
+- admin.html: si se anade await en una function, DEBE ser async function. Revisar tras editar.
+- Whitelist estaticos serve.js: rutas raiz permitidas = index.html, categoria.html, hamburguesas.html, combos.html, bebidas.html, salchipapas.html. assets/* solo con extension en MIME_STATIC (.html/.css/.js/.json/.jpeg/.jpg/.png/.mp4/.svg). Cualquier archivo publico nuevo debe agregarse a RUTAS_RAIZ_OK o estar bajo assets/ con MIME permitido.
+- POST /publicar devuelve stdout COMPLETO; admin.html lo escapa via __jbEsc. No reinyectar sin escapar.
+- .bat con pause: invocar con cmd /c con redireccion de stdin desde NUL + timeout. Sin NUL, execFile bloquea.
+- tasa_bcv es STRING (926.36). Anclas deben aceptar string o numero.
+- script.js L797 usa fetch de assets/menu.json (comillas simples) + catch return window.MENU. No tocar sin bug.
+- ZoeRun pisa el portapapeles con el bloque ejecutado. Heredoc de PowerShell inserta LF, no CRLF: para anclas usar arrays de lineas unidas con "`r`n".
+- Presionar Ctrl+C si aparece prompt de continuacion antes de pegar bloques largos.
+- No tocar: pagos, mixto, cliente, mesas, upsell, ticket, tasa, inventario, carrito, WhatsApp, subtotal, cart.total.
+- Doble clase prod tarjeta-producto obligatoria (t.closest .prod).
+
+===============================================================
+3. OBJETIVO FASE 6 (propuesto, orden fijo)
+===============================================================
+
+F6-T1: Verificacion estado real (solo lectura): git log -3, git status --porcelain, AB, confirmar HEAD F5 en main, AB 0 0.
+F6-T2: (a definir con usuario) - pendiente de identificar bug/mejora concreta del admin del menu.
+F6-T3: (a definir)
+F6-T4: (a definir)
+
+===============================================================
+4. CRITERIO DE CIERRE FASE 6
+===============================================================
+
+- Bug/mejora definida resuelta y verificada en navegador real.
+- Commit unico + push, AB 0 0, status limpio de M.
+- Traspaso Fase 7 redactado y COMMITEADO en esta misma fase.
+- Fase 7 NO iniciada.
+
+===============================================================
+5. REGLAS HEREDADAS (OBLIGATORIAS)
+===============================================================
+
+- Luz verde permanente. Sin preguntas de bloqueo.
+- Si un ancla no coincide -> ABORTAR sin escribir, reportar y proponer fix en el mismo mensaje.
+- Aditivo siempre. Backup antes de cada archivo modificado: archivo.bak-fase6-Tn-timestamp.
+- Verificar anclas con Contains e IndexOf antes de escribir. Unicidad antes de Replace.
+- Escritura: WriteAllText + UTF8Encoding new false. Verificar con ReadAllBytes + UTF8 estricto. EndsWith CRLF True.
+- .bat/.cmd: ASCII sin BOM + CRLF + final CRLF.
+- ZoeRun: sin else multilinea, sin scriptblock anidado, sin exit/return/throw dentro de bloque interactivo. Preferir generar .ps1 con WriteAllText de una linea y ejecutar con powershell -NoProfile -ExecutionPolicy Bypass -File.
+- Terminar SIEMPRE en Set-Clipboard + Write-Output con COPIADO_AL_PORTAPAPELES: N lineas.
+- Respuestas cortas. Un bloque PowerShell por mensaje. Cero emojis en UI nueva.
+- Doble clase prod tarjeta-producto obligatoria.
+- .bat con pause: cmd /c con redireccion de stdin desde NUL + timeout.
+- git push a stderr en PS NO es error; verificar por AB 0 0.
+- ZoeRun pisa el portapapeles. Entregar traspaso en archivo .txt.

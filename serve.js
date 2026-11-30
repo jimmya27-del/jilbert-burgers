@@ -29,9 +29,22 @@ function servirEstatico(req, res) {
     var safe = path.normalize(rel).replace(/^(\.\.[\/\\])+/, "");
     var full = path.resolve(ROOT, safe);
     if (full.indexOf(ROOT) !== 0) { res.writeHead(403); res.end("forbidden"); return true; }
-    if (!fs.existsSync(full) || !fs.statSync(full).isFile()) return false;
     var ext = path.extname(full).toLowerCase();
-    var ct = MIME_STATIC[ext] || "application/octet-stream";
+    // F5-T3: whitelist explicita (rutas raiz publicas + assets/* con MIME permitido)
+    var relPosix = safe.replace(/\\/g, "/");
+    var RUTAS_RAIZ_OK = (
+      relPosix === "index.html" ||
+      relPosix === "categoria.html" ||
+      relPosix === "hamburguesas.html" ||
+      relPosix === "combos.html" ||
+      relPosix === "bebidas.html" ||
+      relPosix === "salchipapas.html"
+    );
+    var ES_ASSET = relPosix.indexOf("assets/") === 0;
+    var MIME_OK = !!MIME_STATIC[ext];
+    if (!(RUTAS_RAIZ_OK || (ES_ASSET && MIME_OK))) { res.writeHead(404); res.end("404"); return true; }
+    if (!fs.existsSync(full) || !fs.statSync(full).isFile()) return false;
+    var ct = MIME_STATIC[ext];
     var data = fs.readFileSync(full);
     res.writeHead(200, { "Content-Type": ct, "Cache-Control": "no-store", "Access-Control-Allow-Origin": "*" });
     res.end(data);
