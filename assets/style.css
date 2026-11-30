@@ -1714,3 +1714,32 @@ body.modo-reels { overscroll-behavior-y: none; }
 #lista-productos.reels .reel:not(.portada-logo):not(.portada-hero) {
   scroll-snap-stop: always;
 }
+
+
+/* ============================================================
+   NOMBRE-FIX (20261130) - truncar reel-nombre a 1 linea y fijar
+   min-height del reel-info para que TODOS los productos tengan
+   el mismo alto. Elimina el frenazo 1ro->2do (Burger Crispy ->
+   Congo Enamorado) causado por nombre de 1 vs 2 lineas. Aditivo.
+   ============================================================ */
+/* A. Nombre a 1 linea con ellipsis */
+#lista-productos.reels .reel-nombre {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 100% !important;
+  line-height: 1.2 !important;
+}
+/* B. Info con alto fijo uniforme (nombre 1L + precio + desc + boton) */
+#lista-productos.reels .reel .reel-info {
+  min-height: 200px !important;
+  max-height: 200px !important;
+  overflow: hidden !important;
+  justify-content: flex-start !important;
+}
+/* C. Media ocupa el resto exacto, sin min-height que empuje */
+#lista-productos.reels .reel .reel-media {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+}
