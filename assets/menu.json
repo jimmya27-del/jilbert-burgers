@@ -260,6 +260,10 @@
                         {
                             "tipo": "foto",
                             "src": "assets/img/prod-hamburguesas-pollo-h9.jpg"
+                        },
+                        {
+                            "tipo": "video",
+                            "src": "assets/video/1795979793515-WhatsApp_Video_2026-11-28_at_12.49.57_PMfhj.mp4"
                         }
                     ]
                 },
