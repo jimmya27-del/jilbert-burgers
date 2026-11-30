@@ -1,0 +1,80 @@
+TRASPASO DETALLADO - Jilbert Burgers - FASE 5
+
+Fecha: 2026-11-30
+Estado: Fase 4 CERRADA. Fase 5 NO iniciada.
+Ruta: C:\jilbert_burgers. Repo: https://github.com/jimmya27-del/jilbert-burgers.git (main).
+Entorno: Windows, PowerShell, ZoeRun. Usuario no programador, espanol. Respuestas cortas, un bloque PowerShell por mensaje. Luz verde permanente. Cero emojis en UI nueva.
+
+===============================================================
+1. ESTADO REAL AL CIERRE FASE 4 (verificado)
+===============================================================
+
+- git log: a431c23 (F4 T3), 6b88491 (F4 T2), 8a208c7 (F3 traspaso F4), 6ff5b2f (F3 cierre).
+- AB main...origin/main: 0 0.
+- git status: M assets/menu.json (deuda heredada, no de F4) + untracked antiguos + iniciar-admin.bat + TRASPASO_FASE5.txt.
+
+Archivos creados/modificados en Fase 4:
+- serve.js (6b88491): ahora sirve estaticos. GET /, /categoria, /assets/* con MIME correcto y Cache-Control: no-store. Seguridad path.normalize + resolve + check indexOf(ROOT). /admin y POST /publicar intactos. Hook aditivo al inicio del handler.
+- admin.html (a431c23): __jbEsc(s) + __jbPubLog(j) aditivos. En publicarMenu(), ramas ok y warn llaman __jbPubLog(j) y muestran un bloque pre id=pub-log con ok/exit/stdout/stderr ESCAPADOS. Fallback usadoServidor=false + guardarMenu() intacto.
+- iniciar-admin.bat (NUEVO, este commit): cd /d, start node serve.js, timeout 2s, start URL /admin. CRLF OK.
+- TRASPASO_FASE5.txt (NUEVO, este commit).
+
+Backups vigentes (raiz, no trackeados):
+- serve.js.bak-fase4-T2-20261129_135502 / 135551 / 135736
+- admin.html.bak-fase4-T3-* (multiples intentos), admin.html.bak-fase4-T3b-20261130_133757
+- admin.html.bak-fase3-T4-20261129_132733, serve.js.bak-fase3-T4-20261129_132943, publicar-tasa.bat.bak-fase3-T2-*, assets/menu.json.bak-fase3-T2-*
+
+===============================================================
+2. DEUDAS Y NOTAS CRITICAS PARA FASE 5
+===============================================================
+
+- assets/menu.json esta M: bloque video agregado apuntando a assets/video/1795979793515-WhatsApp_Video_2026-11-28_at_12.49.57_PMfhj.mp4 (existe en disco, untracked). No es cambio de F4. Decidir en F5 si commitear video + menu.json, y si trackear las 2 imagenes y 1 video untracked de assets/img y assets/video.
+- serve.js no se auto-commitea (solo lo hace publicar-tasa.bat para menu.json y admin.html). Cualquier cambio a serve.js en F5 requiere commit manual.
+- POST /publicar devuelve stdout COMPLETO; admin.html ya lo escapa via __jbEsc. No reinyectar sin escapar.
+- .bat con pause: invocar con cmd /c con redireccion de stdin desde NUL + timeout. Sin NUL, execFile bloquea.
+- tasa_bcv es STRING (926.36). Anclas deben aceptar string o numero.
+- script.js L797 usa fetch de assets/menu.json (comillas simples) + catch return window.MENU. No tocar sin bug.
+- ZoeRun pisa el portapapeles con el bloque ejecutado. Heredoc de PowerShell y arrays multilinea fallan: usar archivo .ps1 generado por WriteAllText de una linea + powershell -File.
+- Presionar Ctrl+C si aparece prompt de continuacion antes de pegar bloques largos.
+- No tocar: pagos, mixto, cliente, mesas, upsell, ticket, tasa, inventario, carrito, WhatsApp, subtotal, cart.total.
+- Doble clase prod tarjeta-producto obligatoria (t.closest .prod).
+
+===============================================================
+3. OBJETIVO FASE 5 (propuesto, orden fijo)
+===============================================================
+
+F5-T1: Verificacion estado real (solo lectura): git log -3, git status --porcelain, AB, confirmar a431c23 o superior en main, AB 0 0. Confirmar iniciar-admin.bat y TRASPASO_FASE5.txt trackeados.
+F5-T2: Resolver deuda menu.json + media untracked. Decidir: (a) commitear menu.json (bloque video) + assets/video/1795979793515-*.mp4 + las 2 imagenes + 1 video untracked, o (b) revertir menu.json a HEAD y dejar media fuera. Reportar y ejecutar SIN tocar pagos/mixto/cliente/mesas/upsell/ticket/tasa/inventario/carrito/WhatsApp/subtotal/cart.total.
+F5-T3: Endurecer serve.js seguridad estaticos (solo lectura + reporte). Confirmar que path.normalize + resolve + indexOf bloquea dos puntos punto, que /assets/* no sirve .bak ni traspasos por whitelist de extensiones o bloqueo de nombres. Si hay hueco, parche aditivo con backup.
+F5-T4: Prueba end-to-end en navegador real (Chrome/Edge): iniciar-admin.bat -> abre /admin -> publicar (via POST) -> confirmar bloque pub-log con ok/exit/stdout escapado -> confirmar sitio publico en / con tasa 926.36 y categoria.
+F5-T5: Documentar en README corto (opcional) como arrancar admin y sitio con iniciar-admin.bat. Cero emojis.
+
+===============================================================
+4. CRITERIO DE CIERRE FASE 5
+===============================================================
+
+- Deuda menu.json/media resuelta (commiteada o revertida, decision reportada).
+- serve.js seguridad estaticos revisada; sin huecos o hueco parcheado aditivo.
+- Prueba navegador real OK (admin publica, bloque pub-log visible, sitio / y /categoria OK, tasa 926.36).
+- Commit unico + push, AB 0 0, status limpio de M.
+- Traspaso Fase 6 redactado y COMMITEADO en esta misma fase.
+- Fase 6 NO iniciada.
+
+===============================================================
+5. REGLAS HEREDADAS (OBLIGATORIAS)
+===============================================================
+
+- Luz verde permanente. Sin preguntas de bloqueo.
+- Si un ancla no coincide -> ABORTAR sin escribir, reportar y proponer fix en el mismo mensaje.
+- Aditivo siempre. Backup antes de cada archivo modificado: archivo.bak-fase5-Tn-timestamp.
+- Verificar anclas con Contains e IndexOf antes de escribir. Unicidad antes de Replace.
+- Escritura: WriteAllText + UTF8Encoding new false. Verificar con ReadAllBytes + UTF8 estricto. EndsWith CRLF True.
+- .bat/.cmd: ASCII sin BOM + CRLF + final CRLF.
+- ZoeRun: sin else multilinea, sin scriptblock anidado, sin exit/return/throw dentro de bloque interactivo. Preferir generar .ps1 con WriteAllText de una linea y ejecutar con powershell -NoProfile -ExecutionPolicy Bypass -File.
+- Terminar SIEMPRE en Set-Clipboard + Write-Output con COPIADO_AL_PORTAPAPELES: N lineas.
+- Respuestas cortas. Un bloque PowerShell por mensaje. Cero emojis en UI nueva.
+- Doble clase prod tarjeta-producto obligatoria.
+- .bat con pause: cmd /c con redireccion de stdin desde NUL + timeout.
+- git push a stderr en PS NO es error; verificar por AB 0 0.
+- ZoeRun pisa el portapapeles. Entregar traspaso en archivo .txt.
+
