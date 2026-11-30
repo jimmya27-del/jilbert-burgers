@@ -1743,3 +1743,24 @@ body.modo-reels { overscroll-behavior-y: none; }
   min-height: 0 !important;
   max-height: none !important;
 }
+
+
+/* ============================================================
+   GPU-INSTANT (20261130) - reduce la 'transicion' percibida del snap
+   a casi cero. Fuerza composicion GPU por reel y quita momentum iOS.
+   Aditivo. Override aislado.
+   ============================================================ */
+/* A. Quitar momentum scroll iOS (peleaba con snap) */
+#lista-productos.reels {
+  -webkit-overflow-scrolling: auto;
+  touch-action: pan-y;
+  overscroll-behavior-y: contain;
+}
+/* B. Forzar capa GPU por reel: snap se hace por composicion, no por repaint */
+#lista-productos.reels .reel {
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
+  contain: layout style paint;
+}
