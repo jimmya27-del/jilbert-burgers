@@ -1128,7 +1128,7 @@
         else it.classList.remove('activo');
       });
       cerrarMenuLateral();
-      // TikTok-scroll: snap nativo manda; solo fijamos scrollTop una vez
+      // TikTok-scroll: snap nativo manda; solo fijamos scrollTop UNA VEZ (sin RAF)
       var visibles = Array.prototype.slice.call(cont.querySelectorAll('.reel')).filter(function (r) {
         return r.offsetParent !== null;
       });
@@ -1139,13 +1139,6 @@
       } else {
         cont.scrollTop = 0;
       }
-      requestAnimationFrame(function () {
-        if (primero) {
-          cont.scrollTop = primero.offsetTop;
-        } else {
-          cont.scrollTop = 0;
-        }
-      });
       return;
     }
     _aplicarFiltroOrig(slug);
