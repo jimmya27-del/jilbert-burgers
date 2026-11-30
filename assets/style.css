@@ -1642,3 +1642,22 @@ body.modo-reels { padding-bottom: 0 !important; }
 #lista-productos.reels .reel-sound-btn:active {
   background: rgba(0,0,0,0.8) !important;
 }
+
+
+/* ============================================================
+   TIKTOK-SCROLL (20261130) - snap vertical mandatorio + sin rebote
+   Aditivo. Override aislado de #lista-productos.reels. No reescribe
+   reglas .producto ni desktop. Cierra el sintoma 'se devuelve y se centra'.
+   ============================================================ */
+#lista-productos.reels {
+  scroll-snap-type: y mandatory;
+  scroll-behavior: auto;
+  overscroll-behavior-y: contain;
+}
+#lista-productos.reels .reel,
+#lista-productos.reels .reel:not(.portada-logo):not(.portada-hero) {
+  scroll-snap-stop: always;
+  scroll-snap-align: start;
+}
+html:has(body.modo-reels) { scroll-behavior: auto; }
+body.modo-reels { overscroll-behavior-y: none; }

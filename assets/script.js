@@ -1128,27 +1128,23 @@
         else it.classList.remove('activo');
       });
       cerrarMenuLateral();
-      // Scroll al primer reel visible (robusto frente a scroll-snap)
+      // TikTok-scroll: snap nativo manda; solo fijamos scrollTop una vez
       var visibles = Array.prototype.slice.call(cont.querySelectorAll('.reel')).filter(function (r) {
         return r.offsetParent !== null;
       });
       var primero = visibles.length > 0 ? visibles[0] : null;
-      var snapPrevio = cont.style.scrollSnapType;
-      cont.style.scrollSnapType = 'none';
+
       if (primero) {
-        try { primero.scrollIntoView({ block: 'start', behavior: 'auto' }); } catch (e) {}
         cont.scrollTop = primero.offsetTop;
       } else {
         cont.scrollTop = 0;
       }
       requestAnimationFrame(function () {
         if (primero) {
-          try { primero.scrollIntoView({ block: 'start', behavior: 'auto' }); } catch (e) {}
           cont.scrollTop = primero.offsetTop;
         } else {
           cont.scrollTop = 0;
         }
-        requestAnimationFrame(function () { cont.style.scrollSnapType = snapPrevio || ''; });
       });
       return;
     }
@@ -1187,7 +1183,7 @@
       var nuevo = Math.max(0, Math.min(reels.length - 1, idxActual + dir));
       if (nuevo === idxActual) return;
       bloqueado = true;
-      cont.scrollTo({ top: reels[nuevo].offsetTop, behavior: 'smooth' });
+      cont.scrollTo({ top: reels[nuevo].offsetTop, behavior: 'auto' });
       setTimeout(function () { bloqueado = false; }, 450);
     }, { passive: false });
   }
