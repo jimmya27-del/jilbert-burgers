@@ -1661,3 +1661,22 @@ body.modo-reels { padding-bottom: 0 !important; }
 }
 html:has(body.modo-reels) { scroll-behavior: auto; }
 body.modo-reels { overscroll-behavior-y: none; }
+
+
+/* ============================================================
+   SVH-STABLE (20261130) - height estable en movil (svh) para eliminar
+   el 'se pone mas pequeno y crece' causado por dvh al colapsar la URL bar.
+   Aditivo. Override aislado de #lista-productos.reels .reel.
+   ============================================================ */
+#lista-productos.reels .reel {
+  height: 100vh;       /* fallback navegadores sin svh */
+  height: 100svh;      /* small viewport height: ESTABLE con barra expandida */
+}
+#lista-productos.reels .reel:not(.portada-logo):not(.portada-hero) {
+  height: calc(100vh - 24px);
+  height: calc(100svh - 24px);
+}
+#lista-productos.reels {
+  contain: strict;
+  will-change: scroll-position;
+}
