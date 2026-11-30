@@ -395,7 +395,28 @@
   $('btnCargar').onclick = cargarMenu;
   $('btnGuardar').onclick = guardarMenu;
   $('btnDescargar').onclick = descargarMenu;
-  async function publicarMenu(){
+  async function __jbEsc(s){
+  return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function __jbPubLog(j){
+  var pre = document.getElementById('pub-log');
+  if (!pre) {
+    pre = document.createElement('pre');
+    pre.id = 'pub-log';
+    pre.style.cssText = 'white-space:pre-wrap;word-break:break-word;max-height:260px;overflow:auto;background:#111;color:#ddd;padding:8px;border-radius:6px;margin:8px 0;font-size:12px;';
+    var a = document.getElementById('btn-publicar');
+    if (a && a.parentNode) { a.parentNode.insertBefore(pre, a.nextSibling); } else { document.body.appendChild(pre); }
+  }
+  var t = '';
+  if (j) {
+    t += 'ok: ' + j.ok + ' exit: ' + (j.exit == null ? '?' : j.exit) + '\n';
+    if (j.error) { t += 'error: ' + j.error + '\n'; }
+    if (j.stdout) { t += '--- stdout ---\n' + j.stdout; }
+    if (j.stderr) { t += '--- stderr ---\n' + j.stderr; }
+  }
+  pre.innerHTML = __jbEsc(t);
+}
+function publicarMenu(){
     if (!menuData) { msg('err','No hay menu.json cargado.'); return; }
     var usadoServidor = false;
     try {
@@ -404,10 +425,12 @@
         var j = await resp.json();
         if (j && j.ok) {
           usadoServidor = true;
+          __jbPubLog(j);
           msg('ok','Publicado en GitHub por servidor local (exit 0).');
           setEstado('publicado', 'ok');
         } else {
           usadoServidor = true;
+          __jbPubLog(j);
           msg('warn','Servidor respondio pero .bat fallo. Revisa salida.');
         }
       }
