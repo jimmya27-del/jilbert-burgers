@@ -7,7 +7,47 @@ const ROOT = __dirname;
 const PORT = 8787;
 let running = false;
 
+// ===== F4-T2: servidor de estaticos (aditivo) =====
+const MIME_STATIC = {
+  ".html": "text/html; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".js": "application/javascript; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".jpeg": "image/jpeg",
+  ".jpg": "image/jpeg",
+  ".png": "image/png",
+  ".mp4": "video/mp4",
+  ".svg": "image/svg+xml"
+};
+function servirEstatico(req, res) {
+  try {
+    var u = (req.url || "/").split("?")[0];
+    var rel;
+    if (u === "/" || u === "") rel = "index.html";
+    else if (u === "/categoria" || u === "/categoria.html") rel = "categoria.html";
+    else rel = u.replace(/^\/+/, "");
+    var safe = path.normalize(rel).replace(/^(\.\.[\/\\])+/, "");
+    var full = path.resolve(ROOT, safe);
+    if (full.indexOf(ROOT) !== 0) { res.writeHead(403); res.end("forbidden"); return true; }
+    if (!fs.existsSync(full) || !fs.statSync(full).isFile()) return false;
+    var ext = path.extname(full).toLowerCase();
+    var ct = MIME_STATIC[ext] || "application/octet-stream";
+    var data = fs.readFileSync(full);
+    res.writeHead(200, { "Content-Type": ct, "Cache-Control": "no-store", "Access-Control-Allow-Origin": "*" });
+    res.end(data);
+    return true;
+  } catch (e) {
+    res.writeHead(500); res.end("error"); return true;
+  }
+}
+// ===== fin F4-T2 =====
+
 const server = http.createServer((req, res) => {
+  if (req.method === "GET") {
+    var __u = (req.url || "").split("?")[0];
+    if (__u !== "/admin" && __u.indexOf("/publicar") !== 0) { if (servirEstatico(req, res)) return; }
+  }
+
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
