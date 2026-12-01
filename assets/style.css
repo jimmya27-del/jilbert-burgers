@@ -1398,6 +1398,7 @@ body.modo-reels.reels-index .cabecera .btn-hamburguesa {
 #lista-productos.reels .reel-nombre {
   font-size: 20px; font-weight: 800; line-height: 1.15;
   text-shadow: 0 2px 8px rgba(0,0,0,0.6); margin: 0;
+  color: #fff;
 }
 #lista-productos.reels .reel-precio {
   font-size: 32px; font-weight: 900; letter-spacing: -0.5px;
@@ -1533,7 +1534,7 @@ body.modo-reels.reels-index .cabecera .btn-hamburguesa {
 
 /* Reel producto: que "LA M�S VENDIDA" no se corte arriba */
 #lista-productos.reels .reel .reel-info {
-  padding-top: 60px !important;
+  padding-top: 14px !important;
 }
 #lista-productos.reels .reel .reel-media {
   top: 0;
@@ -1729,6 +1730,7 @@ body.modo-reels { overscroll-behavior-y: none; }
   text-overflow: ellipsis !important;
   max-width: 100% !important;
   line-height: 1.2 !important;
+  color: #fff;
 }
 /* B. Info con alto fijo uniforme (nombre 1L + precio + desc + boton) */
 #lista-productos.reels .reel .reel-info {
@@ -1785,4 +1787,23 @@ body.modo-reels { overscroll-behavior-y: none; }
 .producto .producto-info .precio {
   margin: 0;
   flex: 0 0 auto;
+}
+/* === FIX 20261201: nombre en reels visible + fila en pantallas anchas === */
+#lista-productos.reels .reel-nombre { color: #fff !important; }
+@media (min-width: 600px) {
+  #lista-productos.reels .reel .reel-info {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: baseline !important;
+    justify-content: space-between !important;
+    gap: 8px 16px !important;
+    padding-top: 14px !important;
+  }
+  #lista-productos.reels .reel .reel-nombre {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+  }
+  #lista-productos.reels .reel .reel-precio {
+    flex: 0 0 auto !important;
+  }
 }
