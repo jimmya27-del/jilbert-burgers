@@ -1,5 +1,5 @@
 {
-    "negocio": {
+  "negocio": {
         "moneda": "USD",
         "tasa_bcv": "926.36",
         "descuento_contado": 0,
@@ -31,277 +31,260 @@
             "y": 0
         }
     },
-    "hero": {
+  "hero": {
         "titulo": "Comida Rápida, pero Bien Hecha...",
         "subtitulo": "TODAS NUESTRAS BURGERS VAN CON RACION DE PAPAS GRATIS"
     },
-    "categorias": {
-        "hamburguesas": {
-            "titulo": "Hamburguesas jb",
-            "imagen": "assets/img/cat-hamburguesas.jpg",
-            "productos": []
-        },
-        "salchipapas": {
-            "titulo": "Salchipapas jb",
-            "imagen": "assets/img/cat-salchipapas.jpg",
-            "productos": [
-                {
-                    "id": "s4",
-                    "nombre": "Salchipapas normal grande",
-                    "desc": "¿Un antojo clásico?  ¡Nuestra Salchipapa Clásica es para ti!  Papas fritas doradas  Salchichas jugosas  Salsas secretas Queso de año gratinado  Peso Aprox: 400 gr  ¡Puro sabor tradicional!",
-                    "precio": 8,
-                    "foto": "assets/img/prod-salchipapas-s4.jpg",
-                    "badge": "",
-                    "orden": 5,
-                    "media": [
-                        {
-                            "tipo": "foto",
-                            "src": "assets/img/prod-salchipapas-s4.jpg"
-                        },
-                        {
-                            "tipo": "foto",
-                            "src": "assets/img/1795884906175-WhatsApp_Image_2026-11-28_at_12.50.06_PMuj.jpeg"
-                        }
-                    ]
+  "upsell_id": "h14",
+  "upsell_id_2": "b6",
+  "negocio":  {
+                    "moneda":  "USD",
+                    "tasa_bcv":  "922.56",
+                    "descuento_contado":  0,
+                    "texto_boton_pago":  "PAGAR AHORA",
+                    "pago":  {
+                                 "pago_movil":  {
+                                                    "banco":  "Banco de Venezuela",
+                                                    "telefono":  "04124756747",
+                                                    "cedula":  "30161433",
+                                                    "titular":  "Jilbert Del valle"
+                                                },
+                                 "transferencia":  {
+                                                       "banco":  "",
+                                                       "cuenta":  "",
+                                                       "tipo":  "",
+                                                       "cedula":  "",
+                                                       "titular":  ""
+                                                   },
+                                 "instrucciones":  "Efectivo"
+                             },
+                    "whatsapp":  "04124409025",
+                    "direccion":  "Barrio San Luis, calle Juan Borges N° 11-B, Maracay, Aragua",
+                    "facebook":  "https://www.facebook.com/profile.php?id=61577402302384",
+                    "correo":  "jilbertburgers@gmail.com",
+                    "logo":  "assets/img/logo.jpg",
+                    "logo_pos":  {
+                                     "escala":  1.55,
+                                     "x":  -2,
+                                     "y":  0
+                                 }
                 },
-                {
-                    "id": "s5",
-                    "nombre": "Salchipapas normal pequeño",
-                    "desc": "¿Un antojo clásico?  ¡Nuestra Salchipapa Clásica Pequeña es para ti!  Papas fritas doradas  Salchichas jugosas  Salsas secretas, Queso de año gratinado, Peso Aprox: 250 gr  ¡Puro sabor tradicional!",
-                    "precio": 5.5,
-                    "foto": "assets/img/prod-salchipapas-s5.jpg",
-                    "badge": "",
-                    "orden": 3,
-                    "media": [
-                        {
-                            "tipo": "foto",
-                            "src": "assets/img/prod-salchipapas-s5.jpg"
-                        }
-                    ]
-                },
-                {
-                    "id": "h12",
-                    "nombre": "SALCHIPAPA CRISPY ESPECIAL",
-                    "desc": "Salchipapa Crispy Especial\nPapas fritas doraditas y crujientes, salchichas, pollo crispy, cheddar y mozzarella derretidos, bañada con nuestras salsas de la casa. El antojo que sí vale la pena.",
-                    "precio": 11.5,
-                    "foto": "assets/img/prod-bebidas-h12.jpg",
-                    "badge": "nuevo",
-                    "activo": true,
-                    "orden": 8,
-                    "media": [
-                        {
-                            "tipo": "foto",
-                            "src": "assets/img/prod-bebidas-h12.jpg"
-                        },
-                        {
-                            "tipo": "foto",
-                            "src": "assets/img/1795884936656-WhatsApp_Image_2026-11-28_at_12.49.57_PMyh.jpeg"
-                        }
-                    ]
-                },
-                {
-                    "id": "s2",
-                    "nombre": "Salchipapa Especial",
-                    "desc": "Papas, salchicha, carne, pollo, queso y salsas de la casa.",
-                    "precio": 6,
-                    "activo": false,
-                    "orden": 14,
-                    "media": []
-                }
-            ]
-        },
-        "bebidas": {
-            "titulo": "Bebidas jb",
-            "imagen": "assets/img/cat-bebidas.jpg",
-            "productos": [
-                {
-                    "id": "b5",
-                    "nombre": "Refresco Coca cola de lata",
-                    "desc": "Refresco Coca-Cola en presentación de lata.",
-                    "precio": 1.5,
-                    "foto": "assets/img/prod-bebidas-b6.jpg",
-                    "badge": "",
-                    "activo": false,
-                    "orden": 15,
-                    "media": [
-                        {
-                            "tipo": "foto",
-                            "src": "assets/img/prod-bebidas-b6.jpg"
-                        }
-                    ]
-                },
-                {
-                    "id": "b6",
-                    "nombre": "Refresco Coca-Cola de 1 Litro",
-                    "desc": "Refresco Coca-Cola en presentación de 1 Litro.",
-                    "precio": 2,
-                    "foto": "assets/img/prod-bebidas-b6.jpg",
-                    "badge": "",
-                    "orden": 13,
-                    "media": [
-                        {
-                            "tipo": "foto",
-                            "src": "assets/img/prod-bebidas-b6.jpg"
-                        }
-                    ]
-                }
-            ]
-        },
-        "combos": {
-            "titulo": "Combos jb",
-            "imagen": "assets/img/cat-combos.jpg",
-            "productos": []
-        },
-        "combos-descuento": {
-            "titulo": "Combos Descuento jb",
-            "imagen": "assets/img/cat-combos-descuento.jpg",
-            "productos": [
-                {
-                    "id": "h7",
-                    "nombre": "COMBO ENAMORADOS",
-                    "desc": "2 Hamburguesas de pollo crispy + Salchipapas normal grande + Coca-Cola 1LITRO precio normal 26. PRECIO ESPECIAL 21,50 AHORRAS aproximadamente 25%",
-                    "precio": 24.5,
-                    "foto": "assets/img/prod-hamburguesas-h7.jpg",
-                    "badge": "",
-                    "orden": 2,
-                    "media": [
-                        {
-                            "tipo": "foto",
-                            "src": "assets/img/prod-hamburguesas-h7.jpg"
-                        }
-                    ]
-                },
-                {
-                    "id": "h5",
-                    "nombre": "COMBO (1) CLÁSICO JILBERT",
-                    "desc": "Combo Clasico Jilbert  ¡Dos clásicos llenos de sabor! Disfruta de:  1 Hamburguesa Normal  1 Salchipapa Normal Grande  1 Refresco de 1L. Precio Especial ~",
-                    "precio": 16.99,
-                    "foto": "assets/img/prod-combo-0.jpg",
-                    "badge": "",
-                    "orden": 11,
-                    "media": [
-                        {
-                            "tipo": "foto",
-                            "src": "assets/img/prod-combo-0.jpg"
-                        }
-                    ]
-                },
-                {
-                    "id": "h6",
-                    "nombre": "COMBO (6) NIÑOS",
-                    "desc": "¡Combo Consentidos! Porque los más pequeños merecen lo mejor, Incluye:  3 Salchipapas Normales pequeños,  1 Refresco Coca-Cola de 1L,  Precio Imperdible  ¡Sabor, diversión y ahorro en un solo combo!",
-                    "precio": 14.5,
-                    "foto": "assets/img/prod-combos-descuento-h6.jpg",
-                    "badge": "",
-                    "orden": 12,
-                    "media": [
-                        {
-                            "tipo": "foto",
-                            "src": "assets/img/prod-combos-descuento-h6.jpg"
-                        }
-                    ]
-                }
-            ]
-        },
-        "hamburguesas-carne": {
-            "titulo": "Hamburguesas de Carne jb",
-            "imagen": "assets/img/cat-hamburguesas-carne.jpg",
-            "productos": [
-                {
-                    "id": "h8",
-                    "nombre": "BURGER DE CARNE NORMAL",
-                    "desc": "¡Sabor clásico con el toque JB! Disfruta de 120g de nuestra jugosa carne, los quesos Mozzarella y Cheddar derretidos, lechuga y tomate fresco, todo en un suave pan brioche. Con papitas cabello de ángel, nuestras salsas secretas y ¡de regalo! unas papas fritas premium.",
-                    "precio": 9.5,
-                    "foto": "assets/img/prod-hamburguesas-carne-h8.jpg",
-                    "badge": "",
-                    "orden": 4,
-                    "media": [
-                        {
-                            "tipo": "foto",
-                            "src": "assets/img/prod-hamburguesas-carne-h8.jpg"
-                        },
-                        {
-                            "tipo": "video",
-                            "src": "assets/video/1795884962707-WhatsApp_Video_2026-11-28_at_12.49.57_PMfhj.mp4"
-                        }
-                    ]
-                },
-                {
-                    "id": "h11",
-                    "nombre": "BURGER DE CARNE ESPECIAL",
-                    "desc": "¡La hamburguesa que no se guarda nada!\n\n120g de jugosa carne, huevo, jamón frito, tocineta ahumada y una doble capa de quesos mozzarella y cheddar derretidos. Con lechuga y tomate fresco en pan brioche, papitas cabello de ángel, nuestras salsas JB y ¡de regalo! papas fritas de la mejor calidad.",
-                    "precio": 11.5,
-                    "foto": "assets/img/prod-hamburguesas-nuevo-1792108148609.jpg",
-                    "badge": "",
-                    "activo": true,
-                    "orden": 7,
-                    "media": [
-                        {
-                            "tipo": "foto",
-                            "src": "assets/img/prod-hamburguesas-nuevo-1792108148609.jpg"
-                        }
-                    ]
-                }
-            ]
-        },
-        "hamburguesas-pollo": {
-            "titulo": "Hamburguesas de Pollo jb",
-            "imagen": "assets/img/cat-hamburguesas-pollo.jpg",
-            "productos": [
-                {
-                    "id": "h9",
-                    "nombre": "BURGER CRISPY DE POLLO",
-                    "desc": "¡La hamburguesa que lo tiene TODO! Pan brioche, pollo crispy de 150g, y una doble mezcla de quesos mozzarella y cheddar derretidos. Acompañada de papitas cabello de ángel, nuestras salsas secretas de JB y, ¡de regalo!, una ración de papas fritas premium.",
-                    "precio": 9.5,
-                    "foto": "assets/img/prod-hamburguesas-pollo-h9.jpg",
-                    "badge": "top",
-                    "orden": 1,
-                    "media": [
-                        {
-                            "tipo": "foto",
-                            "src": "assets/img/prod-hamburguesas-pollo-h9.jpg"
-                        },
-                        {
-                            "tipo": "video",
-                            "src": "assets/video/1795979793515-WhatsApp_Video_2026-11-28_at_12.49.57_PMfhj.mp4"
-                        }
-                    ]
-                },
-                {
-                    "id": "h10",
-                    "nombre": "BURGER CRISPY ESPECIAL",
-                    "desc": "El Crispy Deluxe: Una experiencia de lujo.\nDisfruta de un esponjoso  pan brioche con lechuga y tomate frescos, coronada con 150g de nuestro jugoso pollo crispy. Acompañamos este  clásico mejorado con: huevo frito, jamón de espalda y tocineta ahumada de primera calidad.\nLa mezcla de quesos mozzarella y cheddar derretidos une todos los sabores, mientras las crujientes papitas cabello de ángel añaden textura, todo acompañado de nuestras salsas JB.\nY como cortesía de la casa, una ración de papas fritas",
-                    "precio": 11.5,
-                    "foto": "assets/img/prod-hamburguesas-nuevo-1792107819973.jpg",
-                    "badge": "",
-                    "activo": true,
-                    "orden": 6,
-                    "media": [
-                        {
-                            "tipo": "foto",
-                            "src": "assets/img/prod-hamburguesas-nuevo-1792107819973.jpg"
-                        }
-                    ]
-                },
-                {
-                    "id": "h13",
-                    "nombre": "BURGERS MIXTA ESPECIAL",
-                    "desc": "La Consentida Mixta Premium.\n\nPan brioche premium horneado por un chef, salsa de la casa, lechuga, tomate, pollo, carne, mozzarella, cheddar, cabello de ángel, huevo, jamón, tocineta y su ración de papas fritas.\n\nLa hamburguesa que se merece tu novia… o tú, que también te lo mereces.",
-                    "precio": 14.5,
-                    "foto": "assets/img/prod-hamburguesas-pollo-nuevo-1792253177235.jpg",
-                    "badge": "nuevo",
-                    "activo": true,
-                    "orden": 9,
-                    "media": [
-                        {
-                            "tipo": "foto",
-                            "src": "assets/img/prod-hamburguesas-pollo-nuevo-1792253177235.jpg"
-                        }
-                    ]
-                }
-            ]
-        }
-    },
-    "upsell_id": "h14",
-    "upsell_id_2": "b6"
+    "hero":  {
+                 "titulo":  "Comida Rápida, pero Bien Hecha...",
+                 "subtitulo":  "TODAS NUESTRAS BURGERS VAN CON RACION DE PAPAS GRATIS"
+             },
+    "categorias":  {
+                       "hamburguesas":  {
+                                            "titulo":  "Hamburguesas",
+                                            "imagen":  "assets/img/cat-hamburguesas.jpg",
+                                            "productos":  [
+                                                              {
+                                                                  "id":  "99764d86-a0ba-4552-a796-9f7d36f8122d",
+                                                                  "nombre":  "Burgers Crispy",
+                                                                  "desc":  "",
+                                                                  "precio":  9.5,
+                                                                  "foto":  "assets/img/prod-hamburguesas-pollo-h9.jpg",
+                                                                  "badge":  "top",
+                                                                  "orden":  1,
+                                                                  "media":  {
+                                                                                "src":  "assets/img/prod-hamburguesas-pollo-h9.jpg",
+                                                                                "tipo":  "foto"
+                                                                            }
+                                                              },
+                                                              {
+                                                                  "id":  "9f6b704a-8950-46e9-b579-9c02e111ce21",
+                                                                  "nombre":  "Burgers de Carne Normal",
+                                                                  "desc":  "",
+                                                                  "precio":  9.5,
+                                                                  "foto":  "assets/img/prod-hamburguesas-carne-h8.jpg",
+                                                                  "badge":  "",
+                                                                  "orden":  4,
+                                                                  "media":  {
+                                                                                "src":  "assets/img/prod-hamburguesas-carne-h8.jpg",
+                                                                                "tipo":  "foto"
+                                                                            }
+                                                              },
+                                                              {
+                                                                  "id":  "7591a5fa-11da-4166-8976-0f88dff1b41c",
+                                                                  "nombre":  "Burgers Crispy Especial",
+                                                                  "desc":  "",
+                                                                  "precio":  11.5,
+                                                                  "foto":  "assets/img/prod-hamburguesas-nuevo-1792107819973.jpg",
+                                                                  "badge":  "",
+                                                                  "orden":  6,
+                                                                  "media":  {
+                                                                                "src":  "assets/img/prod-hamburguesas-nuevo-1792107819973.jpg",
+                                                                                "tipo":  "foto"
+                                                                            }
+                                                              },
+                                                              {
+                                                                  "id":  "1ad36a34-d36e-441f-829d-50fd9a7ce66f",
+                                                                  "nombre":  "Hamburguesa de Carne Especial",
+                                                                  "desc":  "",
+                                                                  "precio":  11.5,
+                                                                  "foto":  "assets/img/prod-hamburguesas-nuevo-1792108148609.jpg",
+                                                                  "badge":  "",
+                                                                  "orden":  7,
+                                                                  "media":  {
+                                                                                "src":  "assets/img/prod-hamburguesas-nuevo-1792108148609.jpg",
+                                                                                "tipo":  "foto"
+                                                                            }
+                                                              },
+                                                              {
+                                                                  "id":  "0a69edad-06e3-4ced-854c-7b38affd2eff",
+                                                                  "nombre":  "Burgers Mixta Super",
+                                                                  "desc":  "",
+                                                                  "precio":  14.5,
+                                                                  "foto":  "assets/img/prod-hamburguesas-pollo-nuevo-1792253177235.jpg",
+                                                                  "badge":  "nuevo",
+                                                                  "orden":  9,
+                                                                  "media":  {
+                                                                                "src":  "assets/img/prod-hamburguesas-pollo-nuevo-1792253177235.jpg",
+                                                                                "tipo":  "foto"
+                                                                            }
+                                                              }
+                                                          ]
+                                        },
+                       "salchipapas":  {
+                                           "titulo":  "Salchipapas",
+                                           "imagen":  "assets/img/cat-salchipapas.jpg",
+                                           "productos":  [
+                                                             {
+                                                                 "id":  "40078f0a-13eb-46b3-aea2-b97be2c4ead8",
+                                                                 "nombre":  "Salchipapas normal pequeño",
+                                                                 "desc":  "",
+                                                                 "precio":  5.5,
+                                                                 "foto":  "assets/img/prod-salchipapas-s5.jpg",
+                                                                 "badge":  "",
+                                                                 "orden":  3,
+                                                                 "media":  {
+                                                                               "src":  "assets/img/prod-salchipapas-s5.jpg",
+                                                                               "tipo":  "foto"
+                                                                           }
+                                                             },
+                                                             {
+                                                                 "id":  "55e44375-d0b7-4fd0-ab08-14e2552ca564",
+                                                                 "nombre":  "Salchipapas normal grande",
+                                                                 "desc":  "",
+                                                                 "precio":  8,
+                                                                 "foto":  "assets/img/prod-salchipapas-s4.jpg",
+                                                                 "badge":  "",
+                                                                 "orden":  5,
+                                                                 "media":  {
+                                                                               "src":  "assets/img/prod-salchipapas-s4.jpg",
+                                                                               "tipo":  "foto"
+                                                                           }
+                                                             },
+                                                             {
+                                                                 "id":  "45976d04-5a4c-46bd-b503-c407ade5815a",
+                                                                 "nombre":  "salchipapa crispy especial",
+                                                                 "desc":  "",
+                                                                 "precio":  11.5,
+                                                                 "foto":  "assets/img/prod-bebidas-h12.jpg",
+                                                                 "badge":  "nuevo",
+                                                                 "orden":  8,
+                                                                 "media":  {
+                                                                               "src":  "assets/img/prod-bebidas-h12.jpg",
+                                                                               "tipo":  "foto"
+                                                                           }
+                                                             }
+                                                         ]
+                                       },
+                       "combos":  {
+                                      "titulo":  "Combos",
+                                      "imagen":  "assets/img/cat-combos.jpg",
+                                      "productos":  [
+                                                        {
+                                                            "id":  "28f33e9d-1113-441e-b48b-6a80797b671f",
+                                                            "nombre":  "Combo FULL Crispy",
+                                                            "desc":  "",
+                                                            "precio":  21,
+                                                            "foto":  "",
+                                                            "badge":  "",
+                                                            "orden":  0,
+                                                            "media":  {
+
+                                                                      }
+                                                        },
+                                                        {
+                                                            "id":  "06d39ee6-5056-490c-9a64-76c3f19b57e2",
+                                                            "nombre":  "COMBO ENAMORADOS",
+                                                            "desc":  "",
+                                                            "precio":  24.5,
+                                                            "foto":  "assets/img/prod-hamburguesas-h7.jpg",
+                                                            "badge":  "",
+                                                            "orden":  2,
+                                                            "media":  {
+                                                                          "src":  "assets/img/prod-hamburguesas-h7.jpg",
+                                                                          "tipo":  "foto"
+                                                                      }
+                                                        },
+                                                        {
+                                                            "id":  "8048a7b6-d9fc-4e34-a6da-b97d6d9f4da8",
+                                                            "nombre":  "COMBO (1) CLÁSICO JILBERT",
+                                                            "desc":  "",
+                                                            "precio":  16.99,
+                                                            "foto":  "assets/img/prod-combo-0.jpg",
+                                                            "badge":  "",
+                                                            "orden":  11,
+                                                            "media":  {
+                                                                          "src":  "assets/img/prod-combo-0.jpg",
+                                                                          "tipo":  "foto"
+                                                                      }
+                                                        },
+                                                        {
+                                                            "id":  "029dbb3e-1f04-4a52-a073-9f8b0340b8dd",
+                                                            "nombre":  "COMBO (6) NIÑOS",
+                                                            "desc":  "",
+                                                            "precio":  14.5,
+                                                            "foto":  "assets/img/prod-combos-descuento-h6.jpg",
+                                                            "badge":  "",
+                                                            "orden":  12,
+                                                            "media":  {
+                                                                          "src":  "assets/img/prod-combos-descuento-h6.jpg",
+                                                                          "tipo":  "foto"
+                                                                      }
+                                                        }
+                                                    ]
+                                  },
+                       "bebidas":  {
+                                       "titulo":  "Bebidas",
+                                       "imagen":  "assets/img/cat-bebidas.jpg",
+                                       "productos":  [
+                                                         {
+                                                             "id":  "fe99f633-1f27-4b51-87dd-efab9340342a",
+                                                             "nombre":  "Refresco Coca-Cola de 1 Litro",
+                                                             "desc":  "",
+                                                             "precio":  2,
+                                                             "foto":  "assets/img/prod-bebidas-b6.jpg",
+                                                             "badge":  "",
+                                                             "orden":  13,
+                                                             "media":  {
+                                                                           "src":  "assets/img/prod-bebidas-b6.jpg",
+                                                                           "tipo":  "foto"
+                                                                       }
+                                                         }
+                                                     ]
+                                   },
+                       "postres":  {
+                                       "titulo":  "Postres",
+                                       "imagen":  "",
+                                       "productos":  [
+                                                         {
+                                                             "id":  "ce041cc5-0ac0-4a58-98af-e51f75cb4977",
+                                                             "nombre":  "cremitos de frutas",
+                                                             "desc":  "",
+                                                             "precio":  1,
+                                                             "foto":  "",
+                                                             "badge":  "",
+                                                             "orden":  0,
+                                                             "media":  {
+
+                                                                       }
+                                                         }
+                                                     ]
+                                   }
+                   },
+    "upsell_id":  "h14",
+    "upsell_id_2":  "b6"
 }
