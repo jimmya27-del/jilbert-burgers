@@ -1807,3 +1807,11 @@ body.modo-reels { overscroll-behavior-y: none; }
     flex: 0 0 auto !important;
   }
 }
+/* === FIX MOVIL 20261201: liberar .reel-info para que el nombre no se corte === */
+@media (max-width: 599px) {
+  #lista-productos.reels .reel .reel-info {
+    max-height: none !important;
+    overflow-y: visible !important;
+    padding-bottom: 14px !important;
+  }
+}
