@@ -58,7 +58,7 @@ if ($menuActual.categorias) {
   }
 }
 
-$q = "$url/rest/v1/productos?tenant_id=eq.tenant_jilbert_01&deleted_at=is.null&activo=eq.true&disponible=eq.true&visible_en_pos=eq.true&select=id,nombre,precio,categoria,data,sales_count"
+$q = "$url/rest/v1/productos?tenant_id=eq.tenant_jilbert_01&deleted_at=is.null&activo=eq.true&disponible=eq.true&visible_en_pos=eq.true&select=id,nombre,precio,categoria,data,sales_count,imagen_url"
 $rows = Invoke-RestMethod -Uri $q -Headers $hdrs -Method GET
 
 $porSlug = @{}
@@ -70,6 +70,8 @@ foreach ($r in $rows) {
   $porSlug[$slug].Add($r)
 }
 
+$global:FotosNuevas = 0
+$script:FotosNuevas = 0
 $catsOut = [ordered]@{}
 $slugsOrden = @('hamburguesas','salchipapas','combos','bebidas','postres')
 $slugsExtra = $porSlug.Keys | Where-Object { $slugsOrden -notcontains $_ } | Sort-Object
@@ -99,6 +101,35 @@ foreach ($s in ($slugsOrden + $slugsExtra)) {
     $desc  = if ($m -and $m.desc) { $m.desc } elseif ($r.data -and $r.data.desc) { [string]$r.data.desc } else { '' }
     $badge = if ($m -and $m.badge) { $m.badge } else { '' }
     $ord   = if ($m -and $null -ne $m.orden) { [int]$m.orden } else { 0 }
+    # --- FOTO DESDE SUPABASE (data URI base64) ---
+    $fotoZoe = ''
+    if ($r.imagen_url) {
+      $iu = [string]$r.imagen_url
+      if ($iu.StartsWith('data:image')) {
+        $coma = $iu.IndexOf(',')
+        if ($coma -gt 0) {
+          $b64 = $iu.Substring($coma + 1)
+          $bytesImg = [System.Convert]::FromBase64String($b64)
+          $sha = [System.Security.Cryptography.SHA1]::Create()
+          $hashBytes = $sha.ComputeHash($bytesImg)
+          $hash8 = -join ($hashBytes[0..3] | ForEach-Object { $_.ToString('x2') })
+          $ext = 'jpg'
+          if ($iu -match 'data:image/(png|webp|gif|jpg|jpeg)') { $ext = $Matches[1]; if ($ext -eq 'jpeg') { $ext = 'jpg' } }
+          $nombreArchivo = "zoe-$hash8.$ext"
+          $dirImg = Join-Path (Get-Location) 'assets\img'
+          if (-not (Test-Path $dirImg)) { New-Item -ItemType Directory -Path $dirImg -Force | Out-Null }
+          $rutaArchivo = Join-Path $dirImg $nombreArchivo
+          if (-not (Test-Path $rutaArchivo)) {
+            [System.IO.File]::WriteAllBytes($rutaArchivo, $bytesImg)
+            $script:FotosNuevas = [int]$script:FotosNuevas + 1
+          }
+          $fotoZoe = "assets/img/$nombreArchivo"
+        }
+      } else {
+        $fotoZoe = $iu
+      }
+    }
+    if ($fotoZoe) { $foto = $fotoZoe }
     $media = if ($foto) { @(@{ tipo='foto'; src=$foto }) } else { @() }
 
     $prods.Add([ordered]@{

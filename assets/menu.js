@@ -46,12 +46,12 @@ window.MENU = {
                                                                   "nombre":  "Burgers Crispy",
                                                                   "desc":  "",
                                                                   "precio":  9.5,
-                                                                  "foto":  "assets/img/prod-hamburguesas-pollo-h9.jpg",
+                                                                  "foto":  "assets/img/zoe-528268d1.jpg",
                                                                   "badge":  "top",
                                                                   "orden":  1,
                                                                   "sales_count":  106,
                                                                   "media":  {
-                                                                                "src":  "assets/img/prod-hamburguesas-pollo-h9.jpg",
+                                                                                "src":  "assets/img/zoe-528268d1.jpg",
                                                                                 "tipo":  "foto"
                                                                             }
                                                               },
@@ -60,12 +60,12 @@ window.MENU = {
                                                                   "nombre":  "Burgers de Carne Normal",
                                                                   "desc":  "",
                                                                   "precio":  9.5,
-                                                                  "foto":  "assets/img/prod-hamburguesas-carne-h8.jpg",
+                                                                  "foto":  "assets/img/zoe-4fdf3bb8.jpg",
                                                                   "badge":  "",
                                                                   "orden":  4,
                                                                   "sales_count":  42,
                                                                   "media":  {
-                                                                                "src":  "assets/img/prod-hamburguesas-carne-h8.jpg",
+                                                                                "src":  "assets/img/zoe-4fdf3bb8.jpg",
                                                                                 "tipo":  "foto"
                                                                             }
                                                               },
@@ -74,12 +74,12 @@ window.MENU = {
                                                                   "nombre":  "Burgers Crispy Especial",
                                                                   "desc":  "",
                                                                   "precio":  11.5,
-                                                                  "foto":  "assets/img/prod-hamburguesas-nuevo-1792107819973.jpg",
+                                                                  "foto":  "assets/img/zoe-fce1d874.jpg",
                                                                   "badge":  "",
                                                                   "orden":  6,
                                                                   "sales_count":  41,
                                                                   "media":  {
-                                                                                "src":  "assets/img/prod-hamburguesas-nuevo-1792107819973.jpg",
+                                                                                "src":  "assets/img/zoe-fce1d874.jpg",
                                                                                 "tipo":  "foto"
                                                                             }
                                                               },
@@ -88,12 +88,12 @@ window.MENU = {
                                                                   "nombre":  "Hamburguesa de Carne Especial",
                                                                   "desc":  "",
                                                                   "precio":  11.5,
-                                                                  "foto":  "assets/img/prod-hamburguesas-nuevo-1792108148609.jpg",
+                                                                  "foto":  "assets/img/zoe-c094e710.jpg",
                                                                   "badge":  "",
                                                                   "orden":  7,
                                                                   "sales_count":  15,
                                                                   "media":  {
-                                                                                "src":  "assets/img/prod-hamburguesas-nuevo-1792108148609.jpg",
+                                                                                "src":  "assets/img/zoe-c094e710.jpg",
                                                                                 "tipo":  "foto"
                                                                             }
                                                               },
@@ -102,12 +102,12 @@ window.MENU = {
                                                                   "nombre":  "Burgers Mixta Super",
                                                                   "desc":  "",
                                                                   "precio":  14.5,
-                                                                  "foto":  "assets/img/prod-hamburguesas-pollo-nuevo-1792253177235.jpg",
+                                                                  "foto":  "assets/img/zoe-335a7c71.jpg",
                                                                   "badge":  "nuevo",
                                                                   "orden":  9,
                                                                   "sales_count":  5,
                                                                   "media":  {
-                                                                                "src":  "assets/img/prod-hamburguesas-pollo-nuevo-1792253177235.jpg",
+                                                                                "src":  "assets/img/zoe-335a7c71.jpg",
                                                                                 "tipo":  "foto"
                                                                             }
                                                               }
@@ -122,12 +122,12 @@ window.MENU = {
                                                                  "nombre":  "Salchipapas normal pequeño",
                                                                  "desc":  "",
                                                                  "precio":  5.5,
-                                                                 "foto":  "assets/img/prod-salchipapas-s5.jpg",
+                                                                 "foto":  "assets/img/zoe-7204f7f3.jpg",
                                                                  "badge":  "",
                                                                  "orden":  3,
                                                                  "sales_count":  60,
                                                                  "media":  {
-                                                                               "src":  "assets/img/prod-salchipapas-s5.jpg",
+                                                                               "src":  "assets/img/zoe-7204f7f3.jpg",
                                                                                "tipo":  "foto"
                                                                            }
                                                              },
@@ -136,12 +136,12 @@ window.MENU = {
                                                                  "nombre":  "Salchipapas normal grande",
                                                                  "desc":  "",
                                                                  "precio":  8,
-                                                                 "foto":  "assets/img/prod-salchipapas-s4.jpg",
+                                                                 "foto":  "assets/img/zoe-566a29ee.jpg",
                                                                  "badge":  "",
                                                                  "orden":  5,
                                                                  "sales_count":  60,
                                                                  "media":  {
-                                                                               "src":  "assets/img/prod-salchipapas-s4.jpg",
+                                                                               "src":  "assets/img/zoe-566a29ee.jpg",
                                                                                "tipo":  "foto"
                                                                            }
                                                              },
@@ -150,12 +150,12 @@ window.MENU = {
                                                                  "nombre":  "salchipapa crispy especial",
                                                                  "desc":  "",
                                                                  "precio":  11.5,
-                                                                 "foto":  "assets/img/prod-bebidas-h12.jpg",
+                                                                 "foto":  "assets/img/zoe-afe8bc1c.jpg",
                                                                  "badge":  "nuevo",
                                                                  "orden":  8,
                                                                  "sales_count":  9,
                                                                  "media":  {
-                                                                               "src":  "assets/img/prod-bebidas-h12.jpg",
+                                                                               "src":  "assets/img/zoe-afe8bc1c.jpg",
                                                                                "tipo":  "foto"
                                                                            }
                                                              }
@@ -170,12 +170,12 @@ window.MENU = {
                                                             "nombre":  "COMBO ENAMORADOS",
                                                             "desc":  "",
                                                             "precio":  24.5,
-                                                            "foto":  "assets/img/prod-hamburguesas-h7.jpg",
+                                                            "foto":  "assets/img/zoe-c8a5c0e1.jpg",
                                                             "badge":  "",
                                                             "orden":  2,
                                                             "sales_count":  55,
                                                             "media":  {
-                                                                          "src":  "assets/img/prod-hamburguesas-h7.jpg",
+                                                                          "src":  "assets/img/zoe-c8a5c0e1.jpg",
                                                                           "tipo":  "foto"
                                                                       }
                                                         },
@@ -184,12 +184,12 @@ window.MENU = {
                                                             "nombre":  "COMBO (1) CLÁSICO JILBERT",
                                                             "desc":  "",
                                                             "precio":  16.99,
-                                                            "foto":  "assets/img/prod-combo-0.jpg",
+                                                            "foto":  "assets/img/zoe-6e7249b0.jpg",
                                                             "badge":  "",
                                                             "orden":  11,
                                                             "sales_count":  12,
                                                             "media":  {
-                                                                          "src":  "assets/img/prod-combo-0.jpg",
+                                                                          "src":  "assets/img/zoe-6e7249b0.jpg",
                                                                           "tipo":  "foto"
                                                                       }
                                                         },
@@ -198,12 +198,12 @@ window.MENU = {
                                                             "nombre":  "COMBO (6) NIÑOS",
                                                             "desc":  "",
                                                             "precio":  14.5,
-                                                            "foto":  "assets/img/prod-combos-descuento-h6.jpg",
+                                                            "foto":  "assets/img/zoe-cd2bb320.jpg",
                                                             "badge":  "",
                                                             "orden":  12,
                                                             "sales_count":  12,
                                                             "media":  {
-                                                                          "src":  "assets/img/prod-combos-descuento-h6.jpg",
+                                                                          "src":  "assets/img/zoe-cd2bb320.jpg",
                                                                           "tipo":  "foto"
                                                                       }
                                                         },
@@ -212,12 +212,13 @@ window.MENU = {
                                                             "nombre":  "Combo FULL Crispy",
                                                             "desc":  "",
                                                             "precio":  21,
-                                                            "foto":  "",
+                                                            "foto":  "assets/img/zoe-44f9b00a.jpg",
                                                             "badge":  "",
                                                             "orden":  0,
                                                             "sales_count":  0,
                                                             "media":  {
-
+                                                                          "src":  "assets/img/zoe-44f9b00a.jpg",
+                                                                          "tipo":  "foto"
                                                                       }
                                                         }
                                                     ]
@@ -231,12 +232,12 @@ window.MENU = {
                                                              "nombre":  "Refresco Coca-Cola de 1 Litro",
                                                              "desc":  "",
                                                              "precio":  2,
-                                                             "foto":  "assets/img/prod-bebidas-b6.jpg",
+                                                             "foto":  "assets/img/zoe-1a2090da.jpg",
                                                              "badge":  "",
                                                              "orden":  13,
                                                              "sales_count":  31,
                                                              "media":  {
-                                                                           "src":  "assets/img/prod-bebidas-b6.jpg",
+                                                                           "src":  "assets/img/zoe-1a2090da.jpg",
                                                                            "tipo":  "foto"
                                                                        }
                                                          }
@@ -251,12 +252,13 @@ window.MENU = {
                                                              "nombre":  "cremitos de frutas",
                                                              "desc":  "",
                                                              "precio":  1,
-                                                             "foto":  "",
+                                                             "foto":  "assets/img/zoe-78e2cd65.jpg",
                                                              "badge":  "",
                                                              "orden":  0,
                                                              "sales_count":  0,
                                                              "media":  {
-
+                                                                           "src":  "assets/img/zoe-78e2cd65.jpg",
+                                                                           "tipo":  "foto"
                                                                        }
                                                          }
                                                      ]
