@@ -49,6 +49,7 @@ window.MENU = {
                                                                   "foto":  "assets/img/prod-hamburguesas-pollo-h9.jpg",
                                                                   "badge":  "top",
                                                                   "orden":  1,
+                                                                  "sales_count":  106,
                                                                   "media":  {
                                                                                 "src":  "assets/img/prod-hamburguesas-pollo-h9.jpg",
                                                                                 "tipo":  "foto"
@@ -62,6 +63,7 @@ window.MENU = {
                                                                   "foto":  "assets/img/prod-hamburguesas-carne-h8.jpg",
                                                                   "badge":  "",
                                                                   "orden":  4,
+                                                                  "sales_count":  42,
                                                                   "media":  {
                                                                                 "src":  "assets/img/prod-hamburguesas-carne-h8.jpg",
                                                                                 "tipo":  "foto"
@@ -75,6 +77,7 @@ window.MENU = {
                                                                   "foto":  "assets/img/prod-hamburguesas-nuevo-1792107819973.jpg",
                                                                   "badge":  "",
                                                                   "orden":  6,
+                                                                  "sales_count":  41,
                                                                   "media":  {
                                                                                 "src":  "assets/img/prod-hamburguesas-nuevo-1792107819973.jpg",
                                                                                 "tipo":  "foto"
@@ -88,6 +91,7 @@ window.MENU = {
                                                                   "foto":  "assets/img/prod-hamburguesas-nuevo-1792108148609.jpg",
                                                                   "badge":  "",
                                                                   "orden":  7,
+                                                                  "sales_count":  15,
                                                                   "media":  {
                                                                                 "src":  "assets/img/prod-hamburguesas-nuevo-1792108148609.jpg",
                                                                                 "tipo":  "foto"
@@ -101,6 +105,7 @@ window.MENU = {
                                                                   "foto":  "assets/img/prod-hamburguesas-pollo-nuevo-1792253177235.jpg",
                                                                   "badge":  "nuevo",
                                                                   "orden":  9,
+                                                                  "sales_count":  5,
                                                                   "media":  {
                                                                                 "src":  "assets/img/prod-hamburguesas-pollo-nuevo-1792253177235.jpg",
                                                                                 "tipo":  "foto"
@@ -120,6 +125,7 @@ window.MENU = {
                                                                  "foto":  "assets/img/prod-salchipapas-s5.jpg",
                                                                  "badge":  "",
                                                                  "orden":  3,
+                                                                 "sales_count":  60,
                                                                  "media":  {
                                                                                "src":  "assets/img/prod-salchipapas-s5.jpg",
                                                                                "tipo":  "foto"
@@ -133,6 +139,7 @@ window.MENU = {
                                                                  "foto":  "assets/img/prod-salchipapas-s4.jpg",
                                                                  "badge":  "",
                                                                  "orden":  5,
+                                                                 "sales_count":  60,
                                                                  "media":  {
                                                                                "src":  "assets/img/prod-salchipapas-s4.jpg",
                                                                                "tipo":  "foto"
@@ -146,6 +153,7 @@ window.MENU = {
                                                                  "foto":  "assets/img/prod-bebidas-h12.jpg",
                                                                  "badge":  "nuevo",
                                                                  "orden":  8,
+                                                                 "sales_count":  9,
                                                                  "media":  {
                                                                                "src":  "assets/img/prod-bebidas-h12.jpg",
                                                                                "tipo":  "foto"
@@ -158,18 +166,6 @@ window.MENU = {
                                       "imagen":  "assets/img/cat-combos.jpg",
                                       "productos":  [
                                                         {
-                                                            "id":  "28f33e9d-1113-441e-b48b-6a80797b671f",
-                                                            "nombre":  "Combo FULL Crispy",
-                                                            "desc":  "",
-                                                            "precio":  21,
-                                                            "foto":  "",
-                                                            "badge":  "",
-                                                            "orden":  0,
-                                                            "media":  {
-
-                                                                      }
-                                                        },
-                                                        {
                                                             "id":  "06d39ee6-5056-490c-9a64-76c3f19b57e2",
                                                             "nombre":  "COMBO ENAMORADOS",
                                                             "desc":  "",
@@ -177,6 +173,7 @@ window.MENU = {
                                                             "foto":  "assets/img/prod-hamburguesas-h7.jpg",
                                                             "badge":  "",
                                                             "orden":  2,
+                                                            "sales_count":  55,
                                                             "media":  {
                                                                           "src":  "assets/img/prod-hamburguesas-h7.jpg",
                                                                           "tipo":  "foto"
@@ -190,6 +187,7 @@ window.MENU = {
                                                             "foto":  "assets/img/prod-combo-0.jpg",
                                                             "badge":  "",
                                                             "orden":  11,
+                                                            "sales_count":  12,
                                                             "media":  {
                                                                           "src":  "assets/img/prod-combo-0.jpg",
                                                                           "tipo":  "foto"
@@ -203,9 +201,23 @@ window.MENU = {
                                                             "foto":  "assets/img/prod-combos-descuento-h6.jpg",
                                                             "badge":  "",
                                                             "orden":  12,
+                                                            "sales_count":  12,
                                                             "media":  {
                                                                           "src":  "assets/img/prod-combos-descuento-h6.jpg",
                                                                           "tipo":  "foto"
+                                                                      }
+                                                        },
+                                                        {
+                                                            "id":  "28f33e9d-1113-441e-b48b-6a80797b671f",
+                                                            "nombre":  "Combo FULL Crispy",
+                                                            "desc":  "",
+                                                            "precio":  21,
+                                                            "foto":  "",
+                                                            "badge":  "",
+                                                            "orden":  0,
+                                                            "sales_count":  0,
+                                                            "media":  {
+
                                                                       }
                                                         }
                                                     ]
@@ -222,6 +234,7 @@ window.MENU = {
                                                              "foto":  "assets/img/prod-bebidas-b6.jpg",
                                                              "badge":  "",
                                                              "orden":  13,
+                                                             "sales_count":  31,
                                                              "media":  {
                                                                            "src":  "assets/img/prod-bebidas-b6.jpg",
                                                                            "tipo":  "foto"
@@ -241,6 +254,7 @@ window.MENU = {
                                                              "foto":  "",
                                                              "badge":  "",
                                                              "orden":  0,
+                                                             "sales_count":  0,
                                                              "media":  {
 
                                                                        }
