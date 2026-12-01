@@ -61,6 +61,26 @@ if ($menuActual.categorias) {
 $q = "$url/rest/v1/productos?tenant_id=eq.tenant_jilbert_01&deleted_at=is.null&activo=eq.true&disponible=eq.true&visible_en_pos=eq.true&select=id,nombre,precio,categoria,data,sales_count,imagen_url"
 $rows = Invoke-RestMethod -Uri $q -Headers $hdrs -Method GET
 
+# --- Tasa BCV desde Supabase (config_negocio.data.tasaCambioBs) ---
+$tasaLeida = $null
+try {
+  $qt = "$url/rest/v1/config_negocio?select=data->>tasaCambioBs,updated_at&tenant_id=eq.tenant_jilbert_01"
+  $rt = Invoke-RestMethod -Uri $qt -Headers $hdrs -Method GET
+  if ($rt -and @($rt).Count -ge 1) {
+    $tv = [string]$rt[0].tasaCambioBs
+    if ($tv -and $tv.Trim() -ne '') {
+      $tasaLeida = [double]$tv
+      $negocio.tasa_bcv = $tv
+      Write-Host ("[TASA] BCV desde Supabase: {0} (updated_at {1})" -f $tv, $rt[0].updated_at)
+    } else {
+      Write-Host "[TASA] Supabase sin valor en data.tasaCambioBs; se conserva la actual del menu.js"
+    }
+  }
+} catch {
+  Write-Host "[TASA] WARN no se pudo leer tasa de Supabase: $($_.Exception.Message)"
+}
+# --- fin tasa ---
+
 $porSlug = @{}
 foreach ($r in $rows) {
   $cat = (Norm ([string]$r.categoria)).ToLower()
