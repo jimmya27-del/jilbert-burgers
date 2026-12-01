@@ -630,7 +630,10 @@
         todos.push({ p: p, slug: slug });
       });
     });
-    todos.sort(function (a, b) {
+items.sort(function (a, b) {
+      var sa = (a.p.sales_count != null) ? Number(a.p.sales_count) : 0;
+      var sb = (b.p.sales_count != null) ? Number(b.p.sales_count) : 0;
+      if (sb !== sa) return sb - sa;
       var oa = (a.p.orden != null) ? Number(a.p.orden) : 9999;
       var ob = (b.p.orden != null) ? Number(b.p.orden) : 9999;
       return oa - ob;
@@ -1018,7 +1021,10 @@
       var prods = (c.productos || []).filter(function (p) { return p && p.activo !== false; });
       prods.forEach(function (p) { items.push({ p: p, slug: slug }); });
     });
-    items.sort(function (a, b) {
+items.sort(function (a, b) {
+      var sa = (a.p.sales_count != null) ? Number(a.p.sales_count) : 0;
+      var sb = (b.p.sales_count != null) ? Number(b.p.sales_count) : 0;
+      if (sb !== sa) return sb - sa;
       var oa = (a.p.orden != null) ? Number(a.p.orden) : 9999;
       var ob = (b.p.orden != null) ? Number(b.p.orden) : 9999;
       return oa - ob;
@@ -1062,7 +1068,10 @@
       var prods = (c.productos || []).filter(function (p) { return p && p.activo !== false; });
       prods.forEach(function (p) { items.push({ p: p, slug: slug }); });
     });
-    items.sort(function (a, b) {
+items.sort(function (a, b) {
+      var sa = (a.p.sales_count != null) ? Number(a.p.sales_count) : 0;
+      var sb = (b.p.sales_count != null) ? Number(b.p.sales_count) : 0;
+      if (sb !== sa) return sb - sa;
       var oa = (a.p.orden != null) ? Number(a.p.orden) : 9999;
       var ob = (b.p.orden != null) ? Number(b.p.orden) : 9999;
       return oa - ob;
@@ -1187,7 +1196,6 @@ if (document.readyState === 'loading') {
   }
 
   })();
-
 
 
 
