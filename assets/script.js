@@ -417,8 +417,10 @@
         '<div class="producto' + (String(p.badge || '').toLowerCase() === 'nuevo' ? ' es-nuevo' : '') + '" data-id="' + p.id + '" data-cat="' + categoria + '">' +
           mediaHTML(p) +
           badgeHTML(p.badge) +
-          '<h3>' + p.nombre + '</h3>' +
-          '<div class="precio">' + formatearPrecio(p.precio) + '</div>' +
+          '<div class="producto-info">' +
+            '<h3 class="producto-nombre">' + p.nombre + '</h3>' +
+            '<div class="precio">' + formatearPrecio(p.precio) + '</div>' +
+          '</div>' +
           '<div class="acciones">' +
             '<button type="button" class="btn-menos" data-accion="menos" data-id="' + p.id + '">-</button>' +
             '<span class="contador" data-id="' + p.id + '">0</span>' +
@@ -647,8 +649,10 @@ items.sort(function (a, b) {
           (esDestacado ? '<span class="badge-top-flotante">&#x2605; LA M&Aacute;S VENDIDA</span>' : '') +
           mediaHTML(p) +
           badgeHTML(p.badge) +
-          '<h3>' + p.nombre + '</h3>' +
-          '<div class="precio">' + formatearPrecio(p.precio) + '</div>' +
+          '<div class="producto-info">' +
+            '<h3 class="producto-nombre">' + p.nombre + '</h3>' +
+            '<div class="precio">' + formatearPrecio(p.precio) + '</div>' +
+          '</div>' +
           '<div class="acciones">' +
             '<button type="button" class="btn-menos" data-accion="menos" data-id="' + p.id + '">-</button>' +
             '<span class="contador" data-id="' + p.id + '">0</span>' +

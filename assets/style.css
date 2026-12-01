@@ -1209,7 +1209,7 @@ header, .barra, nav { background: rgba(26,26,26,.92) !important; }
 
 
 /* ============================================================
-   MODO REELS - Bloque único limpio (2026-11-23)
+   MODO REELS - Bloque ï¿½nico limpio (2026-11-23)
    ============================================================ */
 
 /* Ocultar cabecera/logo-banda/hero/pie en modo reels (categoria.html) */
@@ -1236,7 +1236,7 @@ body.modo-reels .reels-back {
 }
 body.modo-reels .reels-back:active { transform: scale(0.96); }
 
-/* En index: mostrar cabecera solo con botón hamburguesa flotante */
+/* En index: mostrar cabecera solo con botï¿½n hamburguesa flotante */
 body.modo-reels.reels-index .cabecera {
   display: block !important;
   position: fixed; top: 0; left: 0; right: 0;
@@ -1531,7 +1531,7 @@ body.modo-reels.reels-index .cabecera .btn-hamburguesa {
   margin-right: auto !important;
 }
 
-/* Reel producto: que "LA MÁS VENDIDA" no se corte arriba */
+/* Reel producto: que "LA Mï¿½S VENDIDA" no se corte arriba */
 #lista-productos.reels .reel .reel-info {
   padding-top: 60px !important;
 }
@@ -1539,10 +1539,10 @@ body.modo-reels.reels-index .cabecera .btn-hamburguesa {
   top: 0;
 }
 
-/* Quitar padding-bottom del body en modo reels (rompía el snap) */
+/* Quitar padding-bottom del body en modo reels (rompï¿½a el snap) */
 body.modo-reels { padding-bottom: 0 !important; }
 
-/* Badge "LA MÁS VENDIDA" en reels: mismo dorado premium que la vista normal */
+/* Badge "LA Mï¿½S VENDIDA" en reels: mismo dorado premium que la vista normal */
 #lista-productos.reels .reel .badge-top-flotante {
   position: absolute !important;
   top: 16px !important;
@@ -1763,4 +1763,25 @@ body.modo-reels { overscroll-behavior-y: none; }
   -webkit-backface-visibility: hidden;
   transform: translateZ(0);
   contain: layout style paint;
+}
+
+/* Nombre al lado del precio (tarjetas de producto) */
+.producto .producto-info {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+}
+.producto .producto-info .producto-nombre {
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.producto .producto-info .precio {
+  margin: 0;
+  flex: 0 0 auto;
 }
