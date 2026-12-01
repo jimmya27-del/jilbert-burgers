@@ -1780,6 +1780,7 @@ body.modo-reels { overscroll-behavior-y: none; }
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  color: var(--negro);
 }
 .producto .producto-info .precio {
   margin: 0;
