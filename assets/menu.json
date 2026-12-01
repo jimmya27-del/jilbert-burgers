@@ -37,43 +37,6 @@
     },
   "upsell_id": "h14",
   "upsell_id_2": "b6",
-  
-    "negocio":  {
-                    "moneda":  "USD",
-                    "tasa_bcv":  "922.56",
-                    "descuento_contado":  0,
-                    "texto_boton_pago":  "PAGAR AHORA",
-                    "pago":  {
-                                 "pago_movil":  {
-                                                    "banco":  "Banco de Venezuela",
-                                                    "telefono":  "04124756747",
-                                                    "cedula":  "30161433",
-                                                    "titular":  "Jilbert Del valle"
-                                                },
-                                 "transferencia":  {
-                                                       "banco":  "",
-                                                       "cuenta":  "",
-                                                       "tipo":  "",
-                                                       "cedula":  "",
-                                                       "titular":  ""
-                                                   },
-                                 "instrucciones":  "Efectivo"
-                             },
-                    "whatsapp":  "04124409025",
-                    "direccion":  "Barrio San Luis, calle Juan Borges N° 11-B, Maracay, Aragua",
-                    "facebook":  "https://www.facebook.com/profile.php?id=61577402302384",
-                    "correo":  "jilbertburgers@gmail.com",
-                    "logo":  "assets/img/logo.jpg",
-                    "logo_pos":  {
-                                     "escala":  1.55,
-                                     "x":  -2,
-                                     "y":  0
-                                 }
-                },
-    "hero":  {
-                 "titulo":  "Comida Rápida, pero Bien Hecha...",
-                 "subtitulo":  "TODAS NUESTRAS BURGERS VAN CON RACION DE PAPAS GRATIS"
-             },
     "categorias":  {
                        "hamburguesas":  {
                                             "titulo":  "Hamburguesas",
