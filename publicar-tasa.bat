@@ -13,16 +13,18 @@ if "%TASA%"=="" goto :sintasa
 echo Tasa encontrada: %TASA%
 echo.
 
-git diff --quiet -- assets/menu.json admin.html
-if not errorlevel 1 goto :sincambios
+git add --dry-run -- assets/menu.json admin.html assets/img > "%TEMP%\jb_pub_dry.txt" 2>&1
+for %%A in ("%TEMP%\jb_pub_dry.txt") do if %%~zA==0 goto :sincambios
+del "%TEMP%\jb_pub_dry.txt" >nul 2>&1
 
 echo [1/3] git add assets/menu.json admin.html
 git add -- assets/menu.json
 if exist "admin.html" git add -- admin.html
+if exist "assets\img" git add -- assets/img
 if errorlevel 1 goto :err
 
 echo [2/3] git commit
-git commit -m "publicar: tasa + menu.json + admin"
+git commit -m "publicar: tasa + menu.json + admin + img"
 if errorlevel 1 goto :err
 
 echo [3/3] git push origin main
