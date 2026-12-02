@@ -71,18 +71,22 @@
                     "nombre": "Burgers de Carne Normal",
                     "desc": "",
                     "precio": 9.5,
-                    "foto": "assets/img/1796249195438-WhatsApp_Image_2026-10-11_at_9.06.15_PM6.jpeg",
+                    "foto": "assets/img/1796249466127-WhatsApp_Image_2026-12-02_at_6.10.11_PMfgg.jpeg",
                     "badge": "",
                     "orden": 4,
                     "sales_count": 42,
                     "media": [
                         {
                             "tipo": "foto",
-                            "src": "assets/img/1796249466127-WhatsApp_Image_2026-12-02_at_6.10.11_PMfgg.jpeg"
+                            "src": "assets/img/1796253678349-WhatsApp_Image_2026-12-02_at_7.18.18_PMyh.jpeg"
                         },
                         {
                             "tipo": "foto",
                             "src": "assets/img/1796249195438-WhatsApp_Image_2026-10-11_at_9.06.15_PM6.jpeg"
+                        },
+                        {
+                            "tipo": "foto",
+                            "src": "assets/img/1796249466127-WhatsApp_Image_2026-12-02_at_6.10.11_PMfgg.jpeg"
                         }
                     ]
                 },
