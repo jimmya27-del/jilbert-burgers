@@ -1371,6 +1371,31 @@ body.modo-reels.reels-index .cabecera .btn-hamburguesa {
 }
 #lista-productos.reels .reel-media-item.placeholder svg { width: 30%; height: 30%; opacity: 0.4; }
 
+/* Hora Feliz */
+#lista-productos.reels .precio-tachado {
+  text-decoration: line-through;
+  color: rgba(255,255,255,0.55);
+  font-size: 0.8em;
+  margin-right: 8px;
+  font-weight: 400;
+}
+#lista-productos.reels .precio-oferta {
+  color: #FFC107;
+  font-weight: 700;
+  font-size: 1.15em;
+}
+#lista-productos.reels .reel-badge-hf {
+  display: inline-block;
+  margin: 6px 0 0 0;
+  padding: 3px 10px;
+  background: #D32F2F;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85em;
+  border-radius: 999px;
+  letter-spacing: 0.5px;
+}
+
 /* Puntitos */
 #lista-productos.reels .reel-dots {
   position: absolute; top: 66px; left: 0; right: 0;

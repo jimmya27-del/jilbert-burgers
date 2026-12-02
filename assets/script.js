@@ -12,6 +12,65 @@
   var carrito = [];
   var menuData = null;
   var tasaSupabasePendiente = null;
+
+  // ===== HORA FELIZ (config desde Supabase, sin tocar menu.json) =====
+  var horaFelizConfig = null;
+  var horaFelizPendiente = null;
+  var horaFelizEstadoActual = false;
+
+  window.__jbSetHoraFelizSupabase = function(cfg){
+    if (!cfg || typeof cfg !== 'object') return false;
+    horaFelizConfig = cfg;
+    if (menuData && menuData.negocio) {
+      horaFelizPendiente = null;
+      horaFelizEstadoActual = esHoraFelizActiva();
+      try { if (typeof pintarCarrito === 'function') pintarCarrito(); } catch(_e) {}
+      try { if (typeof refrescarTarjetas === 'function') refrescarTarjetas(); } catch(_e) {}
+    } else {
+      horaFelizPendiente = cfg;
+    }
+    return true;
+  };
+
+  function _hfAhoraVET(){
+    var ahora = new Date();
+    var utc = ahora.getTime() + (ahora.getTimezoneOffset() * 60000);
+    return new Date(utc + (-4 * 3600000));
+  }
+
+  function esHoraFelizActiva(){
+    if (!horaFelizConfig) return false;
+    if (horaFelizConfig.activo === false) return false;
+    if (horaFelizConfig.modo_prueba === true) return true;
+    var d = _hfAhoraVET();
+    var dia = d.getDay();
+    var dias = Array.isArray(horaFelizConfig.dias) ? horaFelizConfig.dias.map(Number) : [5,6,0];
+    if (dias.indexOf(dia) === -1) return false;
+    var hi = String(horaFelizConfig.hora_inicio || '18:00').split(':');
+    var hf = String(horaFelizConfig.hora_fin   || '19:00').split(':');
+    var mAct = d.getHours()*60 + d.getMinutes();
+    var mIni = Number(hi[0]||0)*60 + Number(hi[1]||0);
+    var mFin = Number(hf[0]||0)*60 + Number(hf[1]||0);
+    return mAct >= mIni && mAct < mFin;
+  }
+
+  function esProductoHoraFeliz(p){
+    if (!p || !horaFelizConfig) return false;
+    if (String(p.id) !== String(horaFelizConfig.producto_id || '')) return false;
+    return esHoraFelizActiva();
+  }
+
+  function precioEfectivo(p){
+    if (esProductoHoraFeliz(p) && horaFelizConfig && isFinite(Number(horaFelizConfig.precio))) {
+      return Number(horaFelizConfig.precio);
+    }
+    return (p && p.precio != null) ? p.precio : 0;
+  }
+
+  function textoHoraFeliz(){
+    var t = (horaFelizConfig && horaFelizConfig.texto) ? String(horaFelizConfig.texto) : '\uD83D\uDD25 HORA FELIZ';
+    return t;
+  }
   window.__jbSetTasaSupabase = function(v){
     var t = Number(v);
     if (!isFinite(t) || t <= 0) return false;
@@ -315,7 +374,7 @@
     var idx = carrito.findIndex(function (it) { return it.id === producto.id; });
     if (idx >= 0) { carrito[idx].cantidad += 1; }
     else {
-      carrito.push({ id: producto.id, nombre: producto.nombre, precio: producto.precio, cantidad: 1 });
+      carrito.push({ id: producto.id, nombre: producto.nombre, precio: precioEfectivo(producto), cantidad: 1 });
     }
     guardarCarrito();
     pintarCarrito();
@@ -822,6 +881,11 @@ items.sort(function (a, b) {
           try { menuData.negocio.tasa_bcv = tasaSupabasePendiente; } catch(_e) {}
           tasaSupabasePendiente = null;
         }
+        if (horaFelizPendiente !== null) {
+          try { horaFelizConfig = horaFelizPendiente; } catch(_e) {}
+          horaFelizPendiente = null;
+        }
+        horaFelizEstadoActual = esHoraFelizActiva();
         actualizarTextoBotonPago();
         aplicarNegocio();
         aplicarLogoPos();
@@ -929,7 +993,15 @@ items.sort(function (a, b) {
         '<div class="reel-info">' +
           (bt ? '<span class="reel-badge">' + bt + '</span>' : '') +
           '<h3 class="reel-nombre">' + (p.nombre || '') + '</h3>' +
-          '<div class="reel-precio">' + formatearPrecio(p.precio) + '</div>' +
+          '<div class="reel-precio">' +
+            (function(){
+              if (esProductoHoraFeliz(p)) {
+                return '<span class="precio-tachado">' + formatearPrecio(p.precio) + '</span> <span class="precio-oferta">' + formatearPrecio(Number(horaFelizConfig.precio)) + '</span>';
+              }
+              return formatearPrecio(p.precio);
+            })() +
+          '</div>' +
+          (esProductoHoraFeliz(p) ? '<span class="reel-badge-hf">' + textoHoraFeliz() + '</span>' : '') +
           (desc ? '<details class="reel-desc"><summary>Ver descripci\u00F3n</summary><p>' + desc + '</p></details>' : '') +
           '<div class="reel-acciones">' +
             '<button type="button" class="reel-btn-agregar" data-accion="mas" data-id="' + p.id + '"' + (cant > 0 ? ' style="display:none"' : '') + '>Agregar al pedido</button>' +
@@ -949,6 +1021,11 @@ items.sort(function (a, b) {
     if (!cat) { cont.innerHTML = '<div class="reel-vacio"><h3>Categor\u00EDa no encontrada</h3></div>'; return; }
     var prods = (cat.productos || []).filter(function (p) { return p && p.activo !== false; });
     if (prods.length === 0) { cont.innerHTML = '<div class="reel-vacio"><h3>Pronto habr\u00E1 productos aqu\u00ED</h3></div>'; return; }
+    if (categoria === 'hamburguesas' && esHoraFelizActiva() && horaFelizConfig) {
+      var _idHF = String(horaFelizConfig.producto_id || '');
+      var _idxHF = prods.findIndex(function (x){ return String(x.id) === _idHF; });
+      if (_idxHF > 0) { var _mov = prods.splice(_idxHF, 1)[0]; prods.unshift(_mov); }
+    }
     cont.classList.add('reels');
     cont.innerHTML = prods.map(function (p, idx) {
       var _p = Object.assign({}, p, { _destacado: idx === 0 });
@@ -1216,6 +1293,20 @@ if (document.readyState === 'loading') {
   } else {
     init();
   }
+  try {
+    setInterval(function () {
+      var nuevo = esHoraFelizActiva();
+      if (nuevo !== horaFelizEstadoActual) {
+        horaFelizEstadoActual = nuevo;
+        try { refrescarTarjetas(); } catch(_e) {}
+        if (document.body && document.body.dataset && document.body.dataset.categoria) {
+          try { pintarProductosReels(document.body.dataset.categoria); } catch(_e) {}
+        } else if (typeof pintarTodosLosProductosReels === 'function') {
+          try { pintarTodosLosProductosReels(); } catch(_e) {}
+        }
+      }
+    }, 60000);
+  } catch(_e) {}
 
   })();
 
