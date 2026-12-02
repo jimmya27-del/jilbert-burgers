@@ -11,6 +11,14 @@
   var CLAVE_CARRITO = 'jilbert_carrito_v1';
   var carrito = [];
   var menuData = null;
+  window.__jbSetTasaSupabase = function(v){
+    var t = Number(v);
+    if (!isFinite(t) || t <= 0) return false;
+    if (window.MENU && window.MENU.negocio) { window.MENU.negocio.tasa_bcv = t; }
+    if (menuData && menuData.negocio) { menuData.negocio.tasa_bcv = t; }
+    try { if (typeof pintarCarrito === 'function') pintarCarrito(); } catch(_e) {}
+    return true;
+  };
 
   function leerCarrito() {
     try {

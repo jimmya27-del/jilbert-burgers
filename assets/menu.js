@@ -267,3 +267,29 @@ window.MENU = {
     "upsell_id":  "h14",
     "upsell_id_2":  "b6"
 };
+
+/* Tasa BCV viva desde Supabase (Zoe POS) */
+(function(){
+  try {
+    fetch('https://cjggzkjttzrxepkdvsfd.supabase.co/rest/v1/config_negocio?tenant_id=eq.tenant_jilbert_01&select=data->>tasaCambioBs&limit=1', {
+      headers: {
+        apikey: 'sb_publishable_8EHHhT82zzt3_xYLDlzSTA_-4ggrlNz',
+        Authorization: 'Bearer sb_publishable_8EHHhT82zzt3_xYLDlzSTA_-4ggrlNz'
+      },
+      cache: 'no-store'
+    }).then(function(r){ return r.ok ? r.json() : null; }).then(function(arr){
+      if (!arr || !arr.length || !arr[0]) return;
+      var t = parseFloat(arr[0].tasaCambioBs);
+      if (!isFinite(t) || t <= 0) return;
+      if (window.__jbSetTasaSupabase) { window.__jbSetTasaSupabase(t); }
+      else {
+        var n = 0;
+        var iv = setInterval(function(){
+          n++;
+          if (window.__jbSetTasaSupabase) { clearInterval(iv); window.__jbSetTasaSupabase(t); }
+          else if (n > 20) { clearInterval(iv); }
+        }, 50);
+      }
+    }).catch(function(){});
+  } catch(_e) {}
+})();
