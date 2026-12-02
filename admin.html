@@ -91,7 +91,7 @@
 <h3 style="color:var(--gold);margin:16px 0 8px;">Negocio</h3>
 <div class="cfg-grid">
   <label>Moneda <input type="text" data-cfg="negocio.moneda"></label>
-  <label>Tasa BCV <input type="number" step="any" data-cfg="negocio.tasa_bcv"></label>
+  <label>Tasa BCV <input type="number" step="any" data-cfg="negocio.tasa_bcv"> <button type="button" id="btnRecargarTasa" title="Leer tasa BCV desde Supabase (Zoe POS)">Recargar tasa BCV</button></label>
   <label>Descuento contado (%) <input type="number" step="any" data-cfg="negocio.descuento_contado"></label>
   <label>Texto botón pago <input type="text" data-cfg="negocio.texto_boton_pago"></label>
   <label>WhatsApp <input type="text" data-cfg="negocio.whatsapp"></label>
@@ -289,6 +289,11 @@
         var j = await r.json();
         if (j && j.categorias) {
           menuData = j;
+          // Recargar tasa BCV desde Supabase (Zoe POS) antes de pintar
+          try {
+            var _tasaSB = await cargarTasaDesdeSupabase();
+            if (_tasaSB != null) { setPath(menuData, 'negocio.tasa_bcv', _tasaSB); }
+          } catch(_e) {}
           msg('ok','menu.json cargado (fetch).');
           setEstado('cargado', 'ok'); render();
           btnGuardar.disabled = false; btnDescargar.disabled = false;
@@ -305,6 +310,11 @@
       var data = JSON.parse(txt);
       if (!data || !data.categorias) throw new Error('El JSON no tiene la clave "categorias".');
       menuData = data; menuFileHandle = fh;
+      // Recargar tasa BCV desde Supabase tambien en carga manual
+      try {
+        var _tasaSB2 = await cargarTasaDesdeSupabase();
+        if (_tasaSB2 != null) { setPath(menuData, 'negocio.tasa_bcv', _tasaSB2); }
+      } catch(_e) {}
       msg('ok','menu.json cargado (' + f.name + ').');
       setEstado('cargado', 'ok'); render();
       $('btnGuardar').disabled = false; $('btnDescargar').disabled = false;
@@ -392,6 +402,33 @@
     await agregarDesdeArchivos(cat, id, files);
   });
 
+  document.addEventListener('change', async function(ev){
+    var t = ev.target; if (!t) return;
+    var role = t.getAttribute && t.getAttribute('data-role');
+    if (role === 'cat-file') {
+      var slug = t.getAttribute('data-cat-slug');
+      var f = t.files && t.files[0]; t.value='';
+      if (!slug || !f) return;
+      if (!dirHandle) { msg('warn','Autoriza la carpeta assets/ antes de subir archivos.'); if (!(await autorizarCarpeta())) return; }
+      try { var src = await escribirArchivoEnAssets(f,'foto'); var m2=menuData; if(m2 && m2.categorias && m2.categorias[slug]){ m2.categorias[slug].imagen = src; } msg('ok','Imagen de categoria guardada: '+src); if(window.__jbPintarConfig) window.__jbPintarConfig(); marcarCambios(); }
+      catch(e){ msg('err','No se pudo subir: '+(e&&e.message?e.message:e)); }
+      return;
+    }
+    if (role === 'prod-file') {
+      var slug2 = t.getAttribute('data-prod-cat'); var idx2 = parseInt(t.getAttribute('data-prod-idx'),10);
+      var f2 = t.files && t.files[0]; t.value='';
+      if (!slug2 || isNaN(idx2) || !f2) return;
+      if (!dirHandle) { msg('warn','Autoriza la carpeta assets/ antes de subir archivos.'); if (!(await autorizarCarpeta())) return; }
+      var m3=menuData; var p3=null;
+      if(m3 && m3.categorias && m3.categorias[slug2] && m3.categorias[slug2].productos){ p3 = m3.categorias[slug2].productos[idx2]; }
+      if(!p3){ msg('err','Producto no encontrado.'); return; }
+      try { var src2 = await escribirArchivoEnAssets(f2,'foto'); p3.foto = src2; if(!Array.isArray(p3.media)) p3.media=[]; p3.media.push({tipo:'foto',src:src2}); msg('ok','Foto de producto guardada: '+src2); if(window.__jbPintarConfig) window.__jbPintarConfig(); marcarCambios(); }
+      catch(e){ msg('err','No se pudo subir: '+(e&&e.message?e.message:e)); }
+      return;
+    }
+    return;
+  });
+
   $('btnCargar').onclick = cargarMenu;
   $('btnGuardar').onclick = guardarMenu;
   $('btnDescargar').onclick = descargarMenu;
@@ -462,7 +499,34 @@ async function publicarMenu(){
     for (var i=0;i<parts.length;i++){ if (cur == null) return ''; cur = cur[parts[i]]; }
     return cur == null ? '' : cur;
   }
-  function pintarCampos(){
+  async function cargarTasaDesdeSupabase(){
+    try {
+      var url = 'https://cjggzkjttzrxepkdvsfd.supabase.co/rest/v1/config_negocio?tenant_id=eq.tenant_jilbert_01&select=data->>tasaCambioBs&limit=1';
+      var h = { apikey: 'sb_publishable_8EHHhT82zzt3_xYLDlzSTA_-4ggrlNz', Authorization: 'Bearer sb_publishable_8EHHhT82zzt3_xYLDlzSTA_-4ggrlNz' };
+      var r = await fetch(url, { headers: h, cache: 'no-store' });
+      if (!r.ok) { msg('warn','No se pudo leer tasa BCV de Supabase (' + r.status + ').'); return null; }
+      var arr = await r.json();
+      if (!arr || !arr.length || !arr[0]) { msg('warn','Supabase no devolvio tasa.'); return null; }
+      var tasa = parseFloat(arr[0].tasaCambioBs);
+      if (!isFinite(tasa) || tasa <= 0) { msg('warn','Tasa BCV invalida en Supabase.'); return null; }
+      return tasa;
+    } catch(e) {
+      msg('warn','Error leyendo tasa BCV: ' + (e && e.message ? e.message : e));
+      return null;
+    }
+  }
+  async function aplicarTasaDesdeSupabase(){
+    var tasa = await cargarTasaDesdeSupabase();
+    if (tasa == null) return false;
+    var m = getMenu(); if (!m) { msg('warn','Carga el menu.json primero.'); return false; }
+    setPath(m, 'negocio.tasa_bcv', tasa);
+    var inp = document.querySelector('input[data-cfg="negocio.tasa_bcv"]');
+    if (inp) inp.value = tasa;
+    marcarCambios();
+    msg('ok','Tasa BCV recargada desde Supabase: ' + tasa);
+    return true;
+  }
+  window.__jbAplicarTasaSupabase = aplicarTasaDesdeSupabase;  function pintarCampos(){
     var m = getMenu(); if (!m) return;
     var inputs = document.querySelectorAll('#tab-config [data-cfg]');
     for (var i=0;i<inputs.length;i++){
@@ -483,6 +547,8 @@ async function publicarMenu(){
       div.innerHTML = '<span style="min-width:160px;color:var(--muted);">'+slug+'</span>'
         + '<input type="text" data-cat-slug="'+slug+'" data-cat-field="titulo" value="'+String(c.titulo||'').replace(/"/g,'&quot;')+'" placeholder="titulo" style="flex:1;">'
         + '<input type="text" data-cat-slug="'+slug+'" data-cat-field="imagen" value="'+String(c.imagen||'').replace(/"/g,'&quot;')+'" placeholder="imagen" style="flex:1;">'
+        + '<button type="button" data-role="cat-file-btn" data-cat-slug="'+slug+'" title="Subir imagen a assets/img">Subir</button>'
+        + '<input type="file" data-role="cat-file" data-cat-slug="'+slug+'" accept="image/*" style="display:none">'
         + '<button type="button" data-cat-del="'+slug+'" class="peligro">Borrar</button>';
       cont.appendChild(div);
     });
@@ -507,6 +573,9 @@ async function publicarMenu(){
         }
         div.innerHTML = inp('id') + inp('nombre') + inp('desc')
           + inp('precio','number') + inp('badge') + inp('orden','number')
+          + inp('foto')
+          + '<button type="button" data-role="prod-file-btn" data-prod-cat="'+slug+'" data-prod-idx="'+idx+'" title="Subir imagen a assets/img">Subir</button>'
+          + '<input type="file" data-role="prod-file" data-prod-cat="'+slug+'" data-prod-idx="'+idx+'" accept="image/*" style="display:none">'
           + '<button type="button" data-prod-del="'+slug+'|'+idx+'" class="peligro">X</button>';
         cont.appendChild(div);
       });
@@ -544,12 +613,41 @@ async function publicarMenu(){
   });
   root.addEventListener("click", function(ev){
     var t = ev.target; if (!t) return; var m = getMenu(); if (!m) return;
+    if (t.hasAttribute("data-role") && t.getAttribute("data-role") === "cat-file-btn") { var inp = document.querySelector('input[data-role="cat-file"][data-cat-slug="'+t.getAttribute("data-cat-slug")+'"]'); if (inp) inp.click(); return; }
+    if (t.hasAttribute("data-role") && t.getAttribute("data-role") === "prod-file-btn") { var inp2 = document.querySelector('input[data-role="prod-file"][data-prod-cat="'+t.getAttribute("data-prod-cat")+'"][data-prod-idx="'+t.getAttribute("data-prod-idx")+'"]'); if (inp2) inp2.click(); return; }
     if (t.hasAttribute("data-cat-del")) { var slug=t.getAttribute("data-cat-del"); if (confirm("¿Borrar categoría "+slug+"?")) { delete m.categorias[slug]; if(window.__jbPintarConfig) window.__jbPintarConfig(); } return; }
     if (t.hasAttribute("data-prod-del")) { var v=t.getAttribute("data-prod-del").split("|"); var slug=v[0]; var idx=parseInt(v[1],10); if (confirm("¿Borrar producto?")) { m.categorias[slug].productos.splice(idx,1); if(window.__jbPintarConfig) window.__jbPintarConfig(); } return; }
     if (t.hasAttribute("data-prod-add")) { var slug=t.getAttribute("data-prod-add"); if(!m.categorias[slug]) m.categorias[slug]={titulo:slug,imagen:"",productos:[]}; if(!m.categorias[slug].productos) m.categorias[slug].productos=[]; m.categorias[slug].productos.push({id:"",nombre:"",desc:"",precio:0,foto:"",badge:"",orden:0,media:[]}); if(window.__jbPintarConfig) window.__jbPintarConfig(); return; }
-    if (t.id === "cfgBtnNuevaCat") { var slug=prompt("Slug de la nueva categoría (ej: postres):"); if(!slug) return; slug=slug.trim().toLowerCase().replace(/[^a-z0-9-]/g,"-"); if(!slug) return; if(m.categorias[slug]){ alert("Ya existe: "+slug); return; } m.categorias[slug]={titulo:slug,imagen:"",productos:[]}; if(window.__jbPintarConfig) window.__jbPintarConfig(); return; }
+    if (t.id === "cfgBtnNuevaCat") {
+      var prev = document.getElementById('cfgNuevaCatPanel'); if (prev) prev.remove();
+      var panel = document.createElement('div'); panel.id='cfgNuevaCatPanel';
+      panel.style.cssText='display:flex;gap:8px;align-items:center;margin:8px 0;padding:8px;border:1px dashed var(--gold);border-radius:8px;';
+      panel.innerHTML='<input type="text" id="cfgNuevaCatSlug" placeholder="slug (ej: postres)" style="flex:1;"><input type="text" id="cfgNuevaCatTitulo" placeholder="título visible" style="flex:1;"><button type="button" id="cfgNuevaCatOk" class="primario">Crear</button><button type="button" id="cfgNuevaCatCancel">Cancelar</button>';
+      t.parentNode.insertBefore(panel, t.nextSibling);
+      document.getElementById('cfgNuevaCatCancel').onclick=function(){panel.remove();};
+      document.getElementById('cfgNuevaCatOk').onclick=function(){
+        var s=(document.getElementById('cfgNuevaCatSlug').value||'').trim().toLowerCase().replace(/[^a-z0-9-]/g,'-');
+        var ti=(document.getElementById('cfgNuevaCatTitulo').value||'').trim();
+        if(!s){alert('Slug requerido.');return;}
+        if(m.categorias[s]){alert('Ya existe: '+s);return;}
+        m.categorias[s]={titulo:ti||s,imagen:'',productos:[]};
+        panel.remove(); if(window.__jbPintarConfig) window.__jbPintarConfig();
+      };
+      return; }
   });
 })();
-</script>
+document.addEventListener('click', function(ev){
+  var t = ev.target;
+  if (t && t.id === 'btnRecargarTasa') {
+    ev.preventDefault();
+    if (window.__jbAplicarTasaSupabase) window.__jbAplicarTasaSupabase();
+  }
+});
+// Auto-refresco de tasa BCV cada 6 horas (Zoe POS -> Supabase -> admin)
+try {
+  setInterval(function(){
+    if (window.__jbAplicarTasaSupabase) { window.__jbAplicarTasaSupabase(); }
+  }, 6 * 60 * 60 * 1000);
+} catch(_e) {}</script>
 </body>
 </html>
