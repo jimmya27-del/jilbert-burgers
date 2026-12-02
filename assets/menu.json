@@ -63,6 +63,10 @@
                         {
                             "tipo": "foto",
                             "src": "assets/img/1796241121557-WhatsApp_Image_2026-10-11_at_9.18.02_PM16.jpeg"
+                        },
+                        {
+                            "tipo": "foto",
+                            "src": "assets/img/1796249147951-WhatsApp_Image_2026-10-11_at_9.18.03_PM18.jpeg"
                         }
                     ]
                 },
@@ -71,28 +75,40 @@
                     "nombre": "Burgers de Carne Normal",
                     "desc": "",
                     "precio": 9.5,
-                    "foto": "assets/img/zoe-4fdf3bb8.jpg",
+                    "foto": "assets/img/1796249195438-WhatsApp_Image_2026-10-11_at_9.06.15_PM6.jpeg",
                     "badge": "",
                     "orden": 4,
                     "sales_count": 42,
-                    "media": {
-                        "src": "assets/img/zoe-4fdf3bb8.jpg",
-                        "tipo": "foto"
-                    }
+                    "media": [
+                        {
+                            "tipo": "foto",
+                            "src": "assets/img/1796249466127-WhatsApp_Image_2026-12-02_at_6.10.11_PMfgg.jpeg"
+                        },
+                        {
+                            "tipo": "foto",
+                            "src": "assets/img/1796249195438-WhatsApp_Image_2026-10-11_at_9.06.15_PM6.jpeg"
+                        }
+                    ]
                 },
                 {
                     "id": "7591a5fa-11da-4166-8976-0f88dff1b41c",
                     "nombre": "Burgers Crispy Especial",
                     "desc": "",
                     "precio": 11.5,
-                    "foto": "assets/img/zoe-fce1d874.jpg",
+                    "foto": "assets/img/1796249505783-WhatsApp_Image_2026-10-11_at_9.06.14_PM4.jpeg",
                     "badge": "",
                     "orden": 6,
                     "sales_count": 41,
-                    "media": {
-                        "src": "assets/img/zoe-fce1d874.jpg",
-                        "tipo": "foto"
-                    }
+                    "media": [
+                        {
+                            "tipo": "foto",
+                            "src": "assets/img/1796249505783-WhatsApp_Image_2026-10-11_at_9.06.14_PM4.jpeg"
+                        },
+                        {
+                            "tipo": "foto",
+                            "src": "assets/img/1796249561608-WhatsApp_Image_2026-10-11_at_9.13.49_PM8.jpeg"
+                        }
+                    ]
                 },
                 {
                     "id": "1ad36a34-d36e-441f-829d-50fd9a7ce66f",
