@@ -58,10 +58,6 @@
                         },
                         {
                             "tipo": "foto",
-                            "src": "assets/img/1796240991657-WhatsApp_Image_2026-10-11_at_9.18.03_PM17.jpeg"
-                        },
-                        {
-                            "tipo": "foto",
                             "src": "assets/img/1796241121557-WhatsApp_Image_2026-10-11_at_9.18.02_PM16.jpeg"
                         },
                         {
@@ -95,7 +91,7 @@
                     "nombre": "Burgers Crispy Especial",
                     "desc": "",
                     "precio": 11.5,
-                    "foto": "assets/img/1796249505783-WhatsApp_Image_2026-10-11_at_9.06.14_PM4.jpeg",
+                    "foto": "assets/img/1796249561608-WhatsApp_Image_2026-10-11_at_9.13.49_PM8.jpeg",
                     "badge": "",
                     "orden": 6,
                     "sales_count": 41,
@@ -103,6 +99,10 @@
                         {
                             "tipo": "foto",
                             "src": "assets/img/1796249561608-WhatsApp_Image_2026-10-11_at_9.13.49_PM8.jpeg"
+                        },
+                        {
+                            "tipo": "foto",
+                            "src": "assets/img/1796250958012-WhatsApp_Image_2026-10-11_at_9.18.03_PM17.jpeg"
                         },
                         {
                             "tipo": "foto",
