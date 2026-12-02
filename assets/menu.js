@@ -2,7 +2,7 @@
 window.MENU = {
     "negocio":  {
                     "moneda":  "USD",
-                    "tasa_bcv":  "926.36",
+                    "tasa_bcv":  "930.0032",
                     "descuento_contado":  0,
                     "texto_boton_pago":  "PAGAR AHORA",
                     "pago":  {
