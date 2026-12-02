@@ -26,6 +26,13 @@
       horaFelizEstadoActual = esHoraFelizActiva();
       try { if (typeof pintarCarrito === 'function') pintarCarrito(); } catch(_e) {}
       try { if (typeof refrescarTarjetas === 'function') refrescarTarjetas(); } catch(_e) {}
+      try {
+        if (document.body && document.body.dataset && document.body.dataset.categoria) {
+          if (typeof pintarProductosReels === 'function') pintarProductosReels(document.body.dataset.categoria);
+        } else if (typeof pintarTodosLosProductosReels === 'function') {
+          pintarTodosLosProductosReels();
+        }
+      } catch(_e) {}
     } else {
       horaFelizPendiente = cfg;
     }

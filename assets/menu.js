@@ -293,3 +293,28 @@ window.MENU = {
     }).catch(function(){});
   } catch(_e) {}
 })();
+/* Hora Feliz viva desde Supabase (Zoe POS) */
+(function(){
+  try {
+    fetch('https://cjggzkjttzrxepkdvsfd.supabase.co/rest/v1/config_negocio?tenant_id=eq.tenant_jilbert_01&select=data->hora_feliz&limit=1', {
+      headers: {
+        apikey: 'sb_publishable_8EHHhT82zzt3_xYLDlzSTA_-4ggrlNz',
+        Authorization: 'Bearer sb_publishable_8EHHhT82zzt3_xYLDlzSTA_-4ggrlNz'
+      },
+      cache: 'no-store'
+    }).then(function(r){ return r.ok ? r.json() : null; }).then(function(arr){
+      if (!arr || !arr.length || !arr[0]) return;
+      var cfg = arr[0].hora_feliz;
+      if (!cfg || typeof cfg !== 'object') return;
+      if (window.__jbSetHoraFelizSupabase) { window.__jbSetHoraFelizSupabase(cfg); }
+      else {
+        var n = 0;
+        var iv = setInterval(function(){
+          n++;
+          if (window.__jbSetHoraFelizSupabase) { clearInterval(iv); window.__jbSetHoraFelizSupabase(cfg); }
+          else if (n > 20) { clearInterval(iv); }
+        }, 50);
+      }
+    }).catch(function(){});
+  } catch(_e) {}
+})();
