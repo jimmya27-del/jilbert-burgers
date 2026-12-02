@@ -47,14 +47,22 @@
                     "nombre": "Burgers Crispy",
                     "desc": "",
                     "precio": 9.5,
-                    "foto": "assets/img/1796240991657-WhatsApp_Image_2026-10-11_at_9.18.03_PM17.jpeg",
+                    "foto": "assets/img/1796241100535-WhatsApp_Image_2026-10-11_at_9.06.14_PM5.jpeg",
                     "badge": "top",
                     "orden": 1,
                     "sales_count": 106,
                     "media": [
                         {
                             "tipo": "foto",
+                            "src": "assets/img/1796241100535-WhatsApp_Image_2026-10-11_at_9.06.14_PM5.jpeg"
+                        },
+                        {
+                            "tipo": "foto",
                             "src": "assets/img/1796240991657-WhatsApp_Image_2026-10-11_at_9.18.03_PM17.jpeg"
+                        },
+                        {
+                            "tipo": "foto",
+                            "src": "assets/img/1796241121557-WhatsApp_Image_2026-10-11_at_9.18.02_PM16.jpeg"
                         }
                     ]
                 },
