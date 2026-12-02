@@ -11,16 +11,22 @@
   var CLAVE_CARRITO = 'jilbert_carrito_v1';
   var carrito = [];
   var menuData = null;
+  var tasaSupabasePendiente = null;
   window.__jbSetTasaSupabase = function(v){
     var t = Number(v);
     if (!isFinite(t) || t <= 0) return false;
     if (window.MENU && window.MENU.negocio) { window.MENU.negocio.tasa_bcv = t; }
-    if (menuData && menuData.negocio) { menuData.negocio.tasa_bcv = t; }
+    if (menuData && menuData.negocio) {
+      menuData.negocio.tasa_bcv = t;
+    } else {
+      tasaSupabasePendiente = t;
+    }
     try { if (typeof pintarCarrito === 'function') pintarCarrito(); } catch(_e) {}
     return true;
   };
 
   function leerCarrito() {
+
     try {
       var raw = localStorage.getItem(CLAVE_CARRITO);
       carrito = raw ? JSON.parse(raw) : [];
@@ -812,6 +818,10 @@ items.sort(function (a, b) {
     (fetch('assets/menu.json').then(function(r){return r.arrayBuffer()}).then(function(b){return JSON.parse(new TextDecoder('utf-8').decode(b))}).catch(function(){ return window.MENU; }))
       .then(function (data) {
         menuData = data;
+        if (tasaSupabasePendiente !== null) {
+          try { menuData.negocio.tasa_bcv = tasaSupabasePendiente; } catch(_e) {}
+          tasaSupabasePendiente = null;
+        }
         actualizarTextoBotonPago();
         aplicarNegocio();
         aplicarLogoPos();
